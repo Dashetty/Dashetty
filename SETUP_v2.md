@@ -1,130 +1,206 @@
-# 🟩 Cutting Mat README v2 — Setup Guide
+# Cutting Mat Profile: Setup and Maintenance
 
-## What Changed from v1
+The GitHub profile (`Dashetty/Dashetty`) is one continuous SVG "cutting mat". Every
+section is a full-width image that stacks with **no gap** between panels.
 
-This version is built **entirely around your identity**:
-- Your "finisher" mentality → "I don't start things I don't intend to finish"
-- Your pixel-perfect obsession → "My product designer eye doesn't sleep"
-- Your AI + system design trajectory → "Currently Cutting" section with progress bars
-- Your graphic design background → Visual craft language throughout
-- Your job/collab goals → "Open to opportunities & collaborations" front and center
-- No corporate onboarding mentions — this is your craft, not your employer's
+---
 
-## File Structure
+## 1. Repo layout
 
 ```
-assets/
-├── v2_header.svg                      # Main banner (1200×400) — faithful to your screenshot
-├── skill_matrix.svg                   # Blade sharpness matrix — your tech stack visualized
-├── currently_cutting.svg              # WIP section with progress indicators
-├── divider_v2_workbench.svg           # "The Workbench" section
-├── divider_v2_toolkit.svg           # "Blade Sharpness Matrix" section
-├── divider_v2_current_cuts.svg      # "Currently on the Mat" section
-├── divider_v2_finished_cuts.svg       # "Finished Cuts" section
-├── divider_v2_connect.svg             # "Registration Marks" section
-├── footer.svg                         # Closes out the mat
-├── project_v2_portfolio.svg           # Project card: Portfolio
-├── project_v2_vista_forms.svg         # Project card: Vista Forms
-├── project_v2_pet_tumor_calc.svg      # Project card: PET Tumor Calc
-├── project_v2_letterboxd_preview.svg  # Project card: Letterboxd
-└── project_v2_rememebertada.svg       # Project card: RememeberTada
-
-README_v2.md                          # The main profile README
-SETUP_v2.md                             # This file
+.
+├── README.md                  # stacks the SVGs, nothing else
+├── SETUP_v2.md                # this file
+├── SVG_EDIT_CHEAT_SHEET.md    # how to edit an SVG by hand
+├── .gitignore                 # keeps reference/ and Python cache out of git
+├── .github/workflows/
+│   └── contributions.yml      # daily refresh of the contribution calendar
+├── scripts/
+│   └── contributions.py       # generates assets/contributions.svg
+└── assets/
+    ├── fonts/
+    │   ├── jetbrainsmono-400.woff2   # subset, embedded in every panel
+    │   ├── jetbrainsmono-700.woff2   # subset, only where bold is used
+    │   ├── jetbrainsmono-subset.woff2
+    │   ├── JetBrainsMono.ttf         # full face, source for new subsets
+    │   └── OFL.txt                   # SIL OFL 1.1
+    ├── v2_header.svg            # 1200×400   banner + ruler
+    ├── contributions.svg        # 1200×243   generated, never hand-edited
+    ├── divider_v2_workbench.svg # 1200×54    section label
+    ├── how_i_work.svg           # 1200×200
+    ├── what_drives_me.svg       # 1200×238
+    ├── divider_v2_offcuts.svg   # 1200×54    section label
+    ├── offcuts.svg              # 1200×276   the personality panel
+    ├── divider_v2_current_cuts.svg
+    ├── currently_cutting.svg    # 1200×164   three dashed WIP boxes
+    ├── divider_v2_connect.svg
+    ├── registration.svg         # 1200×420   registration form
+    ├── badge_portfolio.svg      # 280×48     centered, not full width
+    └── footer.svg               # 1200×100
 ```
 
-## How to Deploy
+`reference/` is a local-only design reference (not published) and is git-ignored.
 
-### Step 1: Create Your Profile Repo
+---
 
-1. Go to GitHub → New Repository
-2. Name it exactly: **`Dashetty`** (must match your username)
-3. Make it **Public**
-4. Check "Add a README file"
-5. Create repository
+## 2. How the README stacks panels
 
-### Step 2: Upload Assets
+```html
+<div align="center" style="line-height:0;">
+<img src="assets/how_i_work.svg?v=8" width="100%" alt="How I Work"/>
+<img src="assets/what_drives_me.svg?v=8" width="100%" alt="What Drives Me"/>
+</div>
+```
 
-1. In your `Dashetty` repo, create a folder called **`assets`**
-2. Upload all `.svg` files from the `assets/` folder
-3. Commit with message: `chore: lay out the cutting mat`
+- One `<div align="center" style="line-height:0;">` holds every full-width panel.
+  `line-height:0` removes the inline text line box, so panels butt up exactly.
+- **No `<br />`** between panels. A line break reintroduces a text line box and a
+  visible gap.
+- `width="100%"` on every full-width image; the badge stays in its own `<p align="center">`.
+- The collapsed "Spec Sheet" `<details>` block at the bottom is the plain-text fallback.
 
-### Step 3: Upload README
+---
 
-1. Rename `README_v2.md` to `README.md`
-2. Replace the default README in your profile repo
-3. Commit with message: `feat: precision-crafted profile`
+## 3. Panel contract
 
-### Step 4: Verify
+Every full-width panel follows the same rules, so they render at one scale and line up:
 
-Visit `https://github.com/Dashetty` — your profile should render the full cutting mat aesthetic.
+| Rule | Value |
+|---|---|
+| viewBox width | `1200` (badge is the only exception: `280×48`) |
+| display width | `width="100%"` in the README |
+| side inset | `64px` left and right, text starts at `x="64"` |
+| background | `#0a1f14` base rect filling the full viewBox |
+| texture | one `12×12` grid pattern, nothing else |
+| title baseline | `y="44"`, `font-size="22"`, `letter-spacing="3"`, fill `#7cb342` |
+| title rule | `y="60"`, `x1="64"` → `x2="320"`, stroke `#7cb342`, opacity `0.5` |
+| body | `font-size="20"`, fill `#aed581`, 38px line pitch (96, 134, 172, ...) |
+| bottom padding | ~28px below the last baseline |
 
-## Customizing
+A 1000-wide panel must never be re-added: at `width="100%"` it scales 1.2× against the
+rest of the mat and every edge stops matching.
 
-### Adjusting Skill Levels
+### The shared background texture
 
-Open `skill_matrix.svg` in any text editor. Find lines like:
 ```xml
-<rect x="160" y="4" width="250" height="14" rx="3" fill="#0f2e1c" stroke="#1a3d2a" stroke-width="1"/>
-<text x="420" y="15" font-family="'JetBrains Mono', monospace" font-size="11" fill="#aed581">95%</text>
+<pattern id="panelGrid" width="12" height="12" patternUnits="userSpaceOnUse">
+  <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#142e1f" stroke-width="0.4"/>
+</pattern>
 ```
 
-Change the `width` (max 250 — fill = percentage × 2.5) and the percentage text to match your actual skill level. Right-column bars use max 200 with `%` at `x=390`.
+```xml
+<rect width="1200" height="200" fill="#0a1f14"/>
+<rect width="1200" height="200" fill="url(#panelGrid)"/>
+```
 
-### Adding a New Project
+Do not add a second, coarser grid. The header and `registration.svg` keep their own
+ruler/major-grid treatment because they are drawing instruments, not content panels.
 
-1. Copy any `project_v2_*.svg` file
-2. Edit the three text nodes inside:
-   - Project name (line with `font-weight="bold"`)
-   - Description (line with `fill="#aed581"`)
-   - Tech tag (inside the rect + text group at bottom)
-3. Add a new `<td>` block in `README.md` inside the project table
-4. Upload the new SVG to `assets/`
+### Palette
 
-### Updating "Currently Cutting"
+| Token | Hex | Use |
+|---|---|---|
+| base | `#0a1f14` | panel background |
+| grid | `#142e1f` | 12×12 hairline grid |
+| accent | `#7cb342` | titles, rules, progress fills |
+| text | `#e8f5e9` | primary text |
+| text soft | `#aed581` | body text |
+| track | `#0f2e1c` | progress bar track |
+| border | `#1a3d2a` | panel / bar outlines |
 
-Edit `currently_cutting.svg`:
-- Change the text content for each WIP item
-- Adjust progress bar `width` values (max 165)
-- Add or remove WIP blocks by copying the `<g transform="...">` groups
+---
 
-### Changing Colors
+## 4. Fonts
 
-All colors are inline hex values:
-- Background: `#0a1f14` (dark green)
-- Grid/accents: `#7cb342` (yellow-green)
-- Text primary: `#e8f5e9` (light green-white)
-- Text secondary: `#aed581` (soft green)
+JetBrains Mono (SIL OFL 1.1) is embedded as base64 `@font-face` inside each SVG, so the
+mat renders identically everywhere instead of falling back to a system mono.
 
-Search-and-replace in any SVG file to change the palette.
+- **Regular (400) only** in panels without bold text: `how_i_work.svg`,
+  `what_drives_me.svg`, `contributions.svg`.
+- **Regular + Bold (700)** only where `font-weight="bold"` is actually used:
+  `currently_cutting.svg`. Everywhere else the 700 block was stripped.
+- Text always sets `font-family="'JetBrains Mono', monospace"` so it matches.
 
-## Design Decisions Explained
+If a new glyph is introduced, regenerate the subsets from `assets/fonts/JetBrainsMono.ttf`
+(fontTools subset → woff2) and re-inject the `@font-face` block. Otherwise that character
+falls back to the system mono.
 
-| Element | Why It's There |
-|---------|---------------|
-| **Registration marks** | From print production. Signal "this was made with care and precision." |
-| **Angle guides (15°, 30°, 45°, 60°)** | Real cutting mat references. Subtle craft credibility. |
-| **Dashed lines in WIP** | "Currently Cutting" uses dashed borders — work in progress, not finished. |
-| **Empty project slot** | Intentional. It's a flex that says "I'm not done yet" and invites collaboration. |
-| **Blade sharpness metaphor** | Your skills aren't "levels" — they're tools with edges. Some are razor-sharp, some are being honed. |
-| **No humor section** | The cutting mat theme IS the personality. Forced jokes would cheapen the craft. |
-| **"Measure twice, cut once, ship always"** | Your mantra. Precision + execution + delivery. |
+---
 
-## Troubleshooting
+## 5. Contribution calendar
 
-**SVGs not rendering?**
-- GitHub caches images aggressively. Add `?v=1` to the end of image URLs in README.md if you update them.
-- Ensure the `assets/` folder is at the repo root, not inside another folder.
+`assets/contributions.svg` is generated. Never edit it by hand.
 
-**Text looks weird?**
-- All text now uses **JetBrains Mono**, embedded as base64 in every SVG (`assets/fonts/`, SIL OFL 1.1). It renders identically for every viewer — no more system-font roulette.
-- Keep new text on `font-family="'JetBrains Mono', monospace"` so it matches the design.
-- The embedded subset covers every character currently used in the profile. If you ever add a brand-new glyph, regenerate the subsets from `assets/fonts/JetBrainsMono.ttf` (fontTools subset → woff2) and re-inject the `@font-face` blocks, or the new character falls back to system mono.
+```bash
+python3 scripts/contributions.py
+```
 
-**Want to go even further?**
-- Add a dark-mode toggle using GitHub's `prefers-color-scheme` media queries in SVGs
-- Animate the header SVG (subtle pulse on the grid) — GitHub supports SMIL animation in SVGs
-- Add a "visitor counter" that looks like a measurement readout
+- **Data:** `https://github.com/users/Dashetty/contributions` (public HTML, no auth).
+- **Parsing:** every `<td>` tag is read independently for `data-date` and `data-level`, so
+  attribute order does not matter. The total is matched from the activity description with
+  a second fallback pattern.
+- **Read-out:** `N CONTRIBUTIONS · M ACTIVE DAYS · XD STREAK · LAST 365 DAYS`
+  (falls back to `BEST STREAK` when the current streak is zero).
+- **Layout:** 16px cells, 4px gaps, centered calendar, 12×12 `#142e1f` grid, 400-only font,
+  `LESS`/`MORE` legend.
+
+`.github/workflows/contributions.yml` runs it **daily at 03:00 UTC** (plus
+`workflow_dispatch`), with a `refresh-contributions` concurrency group. If the SVG changed,
+the bot commits it, runs `git pull --rebase` and pushes.
+
+---
+
+## 6. Cache busting
+
+GitHub serves images through the camo proxy, keyed by URL. Bump the `?v=` query string
+**only on files whose bytes changed**:
+
+| File | Current |
+|---|---|
+| `v2_header.svg` | `?v=2` |
+| `contributions.svg` | `?v=8` |
+| `divider_v2_workbench.svg` | `?v=3` |
+| `how_i_work.svg` | `?v=8` |
+| `what_drives_me.svg` | `?v=8` |
+| `divider_v2_offcuts.svg` | `?v=1` |
+| `offcuts.svg` | `?v=1` |
+| `divider_v2_current_cuts.svg` | `?v=3` |
+| `currently_cutting.svg` | `?v=8` |
+| `divider_v2_connect.svg` | `?v=3` |
+| `registration.svg` | `?v=4` |
+| `badge_portfolio.svg` | `?v=2` |
+| `footer.svg` | `?v=2` |
+
+The next edit to a file takes the next integer for that file.
+
+---
+
+## 7. Publishing checklist
+
+1. Edit or regenerate the panel.
+2. Bump that panel's `?v=` in `README.md`.
+3. Validate the SVG: `python3 -c "import xml.etree.ElementTree as E; E.parse('assets/NAME.svg')"`.
+4. Confirm the panel is `viewBox="0 0 1200 ..."` and uses the shared 12×12 grid.
+5. Commit, push, then open `https://github.com/Dashetty` and check the seam above and
+   below the panel.
+
+---
+
+## 8. Troubleshooting
+
+**A gap appeared between two panels.** A `<br />`, an empty line, or a wrapping `<p>` crept
+into the stacking `<div>`. Panels must be sibling `<img>` tags inside the single
+`line-height:0` div.
+
+**A panel looks zoomed compared to its neighbours.** Its viewBox width is not `1200`.
+
+**Text renders in a different mono face.** The `@font-face` block was dropped from that
+SVG, or the glyph is missing from the embedded subset.
+
+**An image did not update after a push.** The `?v=` value did not change for that file.
+
+**The calendar is stale.** The workflow commits `assets/contributions.svg`; either the run
+failed (check Actions) or the camo cache needs the `?v=` bump.
 
 ---
 

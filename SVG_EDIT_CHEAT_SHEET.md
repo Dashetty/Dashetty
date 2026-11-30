@@ -1,239 +1,179 @@
-# 🛠️ SVG Editing Cheat Sheet — Make Changes Yourself
+# SVG Edit Cheat Sheet
 
-## The Golden Rule
-
-> **SVG files are just text.** Open them in any code editor (VS Code, Notepad, Cursor) and edit the text. Save. Done.
-
-You don't need Illustrator, Figma, or any design tool. These are all hand-coded SVGs.
+Every panel of the mat is a hand-written SVG. SVG is text: open it in any editor, change
+the text, save, commit. You do not need Figma or Illustrator.
 
 ---
 
-## Quick Anatomy of an SVG
+## 1. Anatomy of a panel
 
 ```xml
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 WIDTH HEIGHT">
-  <!-- Everything lives here -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200">
+  <defs>
+  <style>
+    @font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-style: normal;
+                 src: url(data:font/woff2;base64,...) format('woff2'); }
+  </style>
+    <pattern id="panelGrid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#142e1f" stroke-width="0.4"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="200" fill="#0a1f14"/>
+  <rect width="1200" height="200" fill="url(#panelGrid)"/>
+
+  <text x="64" y="44" font-family="'JetBrains Mono', monospace" font-size="22"
+        fill="#7cb342" letter-spacing="3" opacity="0.95">HOW I WORK</text>
+  ...
 </svg>
 ```
 
-| Attribute | What It Does |
-|-----------|-------------|
-| `viewBox="0 0 1100 320"` | The canvas size. First two numbers are origin (always 0,0). Last two are width and height in pixels. |
-| `width="100%"` | When used in README, stretches to fill container |
+| Attribute | Meaning |
+|---|---|
+| `viewBox="0 0 1200 200"` | the canvas: always **1200** wide, height per panel |
+| `width="100%"` in `README.md` | stretches to the README column |
+| `x="64"` | the one true side inset (left and right) |
+
+Leave the `@font-face` line alone. It is a base64 font; editing it by hand breaks the file.
 
 ---
 
-## The 5 Things You'll Actually Change
+## 2. Change text
 
-### 1. Changing Text Content
-
-Find this pattern:
-```xml
-<text x="100" y="50" font-family="'JetBrains Mono', monospace" font-size="12" fill="#e8f5e9">
-  Python
-</text>
-```
-
-Just change what's between `>` and `</text>`:
-```xml
-<text x="100" y="50" font-family="'JetBrains Mono', monospace" font-size="12" fill="#e8f5e9">
-  Go  <!-- changed from Python -->
-</text>
-```
-
-### 2. Changing Progress Bar Width (Skill Levels)
-
-In `skill_matrix.svg`, each skill has TWO rectangles:
+Find the `<text>` node and change what is between `>` and `</text>`:
 
 ```xml
-<!-- Background bar (always full width) -->
-<rect x="160" y="4" width="250" height="14" rx="3" fill="#0f2e1c" stroke="#1a3d2a" stroke-width="1"/>
-
-<!-- Fill bar (this is the actual level) -->
-<rect x="160" y="4" width="237" height="14" rx="3" fill="#7cb342" opacity="0.85"/>
-<!--                    ^^^^
-                        CHANGE THIS NUMBER (0 to 250) -->
-
-<!-- Percentage label -->
-<text x="420" y="15" font-family="'JetBrains Mono', monospace" font-size="11" fill="#aed581">
-  95%
-  <!-- ^^^ CHANGE THIS TO MATCH -->
-</text>
+<text x="64" y="134" font-family="'JetBrains Mono', monospace" font-size="20"
+      fill="#aed581" letter-spacing="0" opacity="1.0">Pixel-obsessed. If spacing is off by 2px, I notice.</text>
 ```
 
-**Math:** `width / 250 * 100 = percentage`
+House rules for copy:
 
-| If you want | Set width to |
-|-------------|-------------|
-| 100% | 250 |
-| 95% | 237 |
-| 90% | 225 |
-| 85% | 212 |
-| 80% | 200 |
-| 75% | 187 |
-| 70% | 175 |
-| 65% | 162 |
-| 60% | 150 |
-| 55% | 137 |
-| 50% | 125 |
+- No `+` bullet prefixes and no em dashes. Write plain sentences.
+- Body type is `font-size="20"` at a 38px line pitch: `y="96"`, `134`, `172`, `210`.
+- Keep `x="64"`. The right edge of the widest line should stay under `1136`.
+- If a line grows, keep the pitch; if it needs a second line, add a full `<text>` node
+  rather than wrapping inside one node.
+- After adding or removing a line, resize the panel height (see §6).
 
-### 3. Changing Colors
-
-All colors are hex codes. Search-and-replace in your editor:
-
-| What | Current Value | What It Looks Like |
-|------|--------------|-------------------|
-| Background | `#0a1f14` | Dark green |
-| Grid lines | `#1a3d2a` | Slightly lighter green |
-| Accent/primary | `#7cb342` | Yellow-green (ticks, bars) |
-| Text primary | `#e8f5e9` | Light green-white |
-| Text secondary | `#aed581` | Soft green |
-
-**Example:** Want orange accents instead of green?
-1. Open the SVG
-2. Find-and-replace all `#7cb342` with `#ff9800`
-3. Find-and-replace all `#aed581` with `#ffb74d`
-4. Find-and-replace all `#e8f5e9` with `#fff3e0`
-5. Save
-
-### 4. Moving Things Around (Positioning)
-
-Every element has `x` and `y` coordinates:
-
-```xml
-<text x="100" y="50">Hello</text>
-<!--     ^^^   ^^^
-        left   top
-        edge   edge -->
-```
-
-**To move right:** Increase `x`
-**To move down:** Increase `y`
-**To move left:** Decrease `x`
-**To move up:** Decrease `y`
-
-**For groups (columns of items):**
-```xml
-<g transform="translate(50, 70)">
-  <!-- everything inside moves together -->
-</g>
-```
-Change the two numbers: `(x, y)`
-
-### 5. Adding a New Skill
-
-In `skill_matrix.svg`, copy an entire `<g>...</g>` block (one skill), paste it below, then change:
-1. The `transform="translate(X, Y)"` — move it down by ~40px from the last item
-2. The skill name text
-3. The subtitle text
-4. The fill bar `width`
-5. The percentage text
+`&` must be written as `&amp;`.
 
 ---
 
-## The Skill Matrix Layout (So You Understand the Spacing)
+## 3. Change progress bars (`currently_cutting.svg`)
+
+Each WIP box is a `<g transform="translate(x, 87)">` holding the title, two body lines and
+a progress bar. The boxes are 300px wide at `x = 64`, `450`, `836`, with 86px gutters:
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│  TITLE: BLADE SHARPNESS MATRIX                                  │
-├──────────────────────────────┬──────────────────────────────────┤
-│  LEFT COLUMN (x=50)          │  RIGHT COLUMN (x=530)            │
-│                              │                                  │
-│  Python ─────[████████] 95%  │  SQL ────────[██████░░] 80%      │
-│  TypeScript ──[███████░] 90% │  Git ────────[███████░] 85%       │
-│  React ───────[███████░░] 85%│  Docker ─────[████░░░░] 60%       │
-│  CSS ─────────[████████] 95%  │  System Des ─[████░░░░] 50%       │
-│                              │                                  │
-│  name at x=0                 │  name at x=0                     │
-│  bar starts at x=160         │  bar starts at x=180             │
-│  bar max width=250           │  bar max width=200               │
-│  % text at x=420             │  % text at x=390                 │
-└──────────────────────────────┴──────────────────────────────────┘
+64 + 300 + 86 + 300 + 86 + 300 + 64 = 1200
 ```
 
-**Why the bars are different widths?** Left column has more space. Right column is tighter.
+The bar track is 220px wide, the fill is a percentage of it:
 
-**The gap between columns:** 530 - (50 + 160 + 250) = 70px of breathing room.
-
----
-
-## Common Problems & Fixes
-
-### "Text is cut off at the edge"
-→ The `viewBox` is too small. Increase the width:
 ```xml
-viewBox="0 0 1100 320"  →  viewBox="0 0 1300 320"
+<rect x="0" y="44" width="220" height="7" rx="3" fill="#0f2e1c" stroke="#1a3d2a" stroke-width="1"/>
+<rect x="0" y="44" width="172" height="7" rx="3" fill="#7cb342" opacity="0.7"/>
+<text x="228" y="51" font-family="'JetBrains Mono', monospace" font-size="10" fill="#7cb342">78%</text>
 ```
 
-### "Two things overlap"
-→ One of these is too close to the other:
-- `x` positions
-- `y` positions  
-- `width` of a bar extending into text
+| Want | Fill width | Label |
+|---|---|---|
+| 100% | 220 | `100%` |
+| 88% | 194 | `88%` |
+| 78% | 172 | `78%` |
+| 50% | 110 | `50%` |
+| 35% | 77 | `35%` |
 
-**Fix:** Increase the gap. If bar text is at x=420 and next column starts at x=500, that's only 80px. Move the next column to x=550 for more space.
+Fill = `round(percent / 100 × 220)`. Change the label to match.
 
-### "I changed text but it looks weird"
-→ Longer text needs more space. If you change "Python" to "Python & FastAPI", the bar might need to start further right:
+The dashed cut lines above each box are four `<line>` nodes from the box's `x` to `x + 300`
+(horizontal runs `y="80"` and `y="152"`, verticals from `y="72"` to `y="152"`).
+
+---
+
+## 4. Change colours
+
+The palette is inline hex, matching everywhere:
+
+| Token | Hex | Use |
+|---|---|---|
+| base | `#0a1f14` | background |
+| grid | `#142e1f` | 12×12 hairline grid |
+| accent | `#7cb342` | titles, rules, filled bars |
+| text | `#e8f5e9` | headings inside panels |
+| text soft | `#aed581` | body copy |
+| track | `#0f2e1c` | progress track |
+| border | `#1a3d2a` | outlines |
+
+Search and replace across `assets/*.svg` to retheme, then bump `?v=` for every file you
+touched.
+
+---
+
+## 5. Change the background texture
+
+One pattern, one rect. The pattern is identical in every content panel:
+
 ```xml
-<!-- Before -->
-<rect x="160" y="4" .../>
-
-<!-- After (move bar right so name fits) -->
-<rect x="200" y="4" .../>
+<pattern id="panelGrid" width="12" height="12" patternUnits="userSpaceOnUse">
+  <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#142e1f" stroke-width="0.4"/>
+</pattern>
 ```
 
-### "The percentage doesn't match the bar"
-→ `width / max_width * 100` should equal your percentage text. If bar width is 200 and max is 250, that's 80%. Make sure the text says 80%.
-
----
-
-## Workflow: Edit → Preview → Commit
-
-1. **Edit** the `.svg` file in your code editor
-2. **Preview** by opening the file in your browser (Chrome, Safari, Firefox)
-   - Just double-click the file, it opens in browser
-   - Hit `Cmd/Ctrl + R` to refresh after saving
-3. **Commit** to GitHub when it looks right
-
----
-
-## Pro Tips
-
-- **Use VS Code with an SVG extension** — it gives you color previews and auto-completion
-- **Keep a backup** — copy the original file before making big changes
-- **Change one thing at a time** — save and preview after each change
-- **The `opacity` attribute** controls transparency: 1.0 = fully visible, 0.0 = invisible, 0.5 = half transparent
-- **The `rx` attribute** on rectangles controls corner roundness. Higher = more rounded.
-
----
-
-## Want to Go Further?
-
-### Add a New Section Divider
-
-Copy any `divider_v2_*.svg`, change the text in the middle:
 ```xml
-<text x="550" y="50" ...>YOUR NEW TITLE</text>
+<rect width="1200" height="{PANEL_HEIGHT}" fill="#0a1f14"/>
+<rect width="1200" height="{PANEL_HEIGHT}" fill="url(#panelGrid)"/>
 ```
 
-### Add a New Project Card
-
-Copy any `project_v2_*.svg`, change:
-1. Project name (the bold text)
-2. Description
-3. Tech tag text AND the tag width: `width="{len(tech)*8+24}"` → count characters, multiply by 8, add 24
-
-### Change the Header Text
-
-Open `v2_header.svg`. Find:
-```xml
-<text x="600" y="175" ...>H A R D E E P</text>
-<text x="600" y="220" ...>D A S H E T T Y</text>
-```
-
-Change to whatever you want. Adjust `y` values if text gets taller/shorter.
+Do not add a second coarser grid (`majorGrid` was removed for exactly this reason). The
+header and `registration.svg` keep their own ruler treatment on purpose.
 
 ---
 
-*The mat is yours. Adjust the grid. Sharpen the blades. Make the cuts.*
+## 6. Add a new panel
+
+1. Copy the nearest existing panel, for example
+   `cp assets/how_i_work.svg assets/shipping_log.svg`.
+2. Keep `viewBox="0 0 1200 {height}"` and set both background rects to the same height.
+3. Replace the copy, keep `x="64"`, `font-size="20"` and the 38px pitch.
+4. Height = last text baseline + ~28. Example: baselines at 96/134/172 → height `200`.
+5. Embed only the weights the panel actually uses. Regular only unless a
+   `font-weight="bold"` appears in the file.
+6. Add it to the stacking `<div>` in `README.md`:
+
+   ```html
+   <img src="assets/shipping_log.svg?v=1" width="100%" alt="Shipping Log"/>
+   ```
+
+   No `<br />`, no blank line, no `<p>` inside the div.
+7. Validate before committing:
+
+   ```bash
+   python3 -c "import xml.etree.ElementTree as E; E.parse('assets/shipping_log.svg')"
+   ```
+
+---
+
+## 7. Cache busting
+
+GitHub's camo proxy caches by full URL. When a file's bytes change, bump its `?v=` in
+`README.md` (currently `?v=8` on the four regenerated panels, older values elsewhere, see
+`SETUP_v2.md` §6). Files whose bytes did not change keep their value.
+
+---
+
+## 8. Things that break the mat
+
+| Symptom | Cause |
+|---|---|
+| gap between panels | `<br />`, a blank line, or a `<p>` inside the stacking div |
+| one panel scaled differently | `viewBox` width is not `1200` |
+| text in the wrong mono face | `@font-face` block edited or removed, or a glyph missing from the subset |
+| image will not refresh | `?v=` not bumped on that file |
+| bars spill past a WIP box | fill width > 220, or label moved past `x="228"` |
+| panel looks hollow at the bottom | height not reduced after removing a line |
+
+---
+
+*Measure twice. Cut once. Ship always.*
