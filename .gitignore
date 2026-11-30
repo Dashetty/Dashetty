@@ -1,0 +1,7 @@
+# Local design reference (not part of the published profile)
+reference/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
