@@ -54,45 +54,13 @@ House rules for copy:
 - Keep `x="64"`. The right edge of the widest line should stay under `1136`.
 - If a line grows, keep the pitch; if it needs a second line, add a full `<text>` node
   rather than wrapping inside one node.
-- After adding or removing a line, resize the panel height (see §6).
+- After adding or removing a line, resize the panel height (see §5).
 
 `&` must be written as `&amp;`.
 
 ---
 
-## 3. Change progress bars (`currently_cutting.svg`)
-
-Each WIP box is a `<g transform="translate(x, 87)">` holding the title, two body lines and
-a progress bar. The boxes are 300px wide at `x = 64`, `450`, `836`, with 86px gutters:
-
-```
-64 + 300 + 86 + 300 + 86 + 300 + 64 = 1200
-```
-
-The bar track is 220px wide, the fill is a percentage of it:
-
-```xml
-<rect x="0" y="44" width="220" height="7" rx="3" fill="#0f2e1c" stroke="#1a3d2a" stroke-width="1"/>
-<rect x="0" y="44" width="172" height="7" rx="3" fill="#7cb342" opacity="0.7"/>
-<text x="228" y="51" font-family="'JetBrains Mono', monospace" font-size="10" fill="#7cb342">78%</text>
-```
-
-| Want | Fill width | Label |
-|---|---|---|
-| 100% | 220 | `100%` |
-| 88% | 194 | `88%` |
-| 78% | 172 | `78%` |
-| 50% | 110 | `50%` |
-| 35% | 77 | `35%` |
-
-Fill = `round(percent / 100 × 220)`. Change the label to match.
-
-The dashed cut lines above each box are four `<line>` nodes from the box's `x` to `x + 300`
-(horizontal runs `y="80"` and `y="152"`, verticals from `y="72"` to `y="152"`).
-
----
-
-## 4. Change colours
+## 3. Change colours
 
 The palette is inline hex, matching everywhere:
 
@@ -103,7 +71,7 @@ The palette is inline hex, matching everywhere:
 | accent | `#7cb342` | titles, rules, filled bars |
 | text | `#e8f5e9` | headings inside panels |
 | text soft | `#aed581` | body copy |
-| track | `#0f2e1c` | progress track |
+| card | `#0f2e1c` | form card fill |
 | border | `#1a3d2a` | outlines |
 
 Search and replace across `assets/*.svg` to retheme, then bump `?v=` for every file you
@@ -111,7 +79,7 @@ touched.
 
 ---
 
-## 5. Change the background texture
+## 4. Change the background texture
 
 One pattern, one rect. The pattern is identical in every content panel:
 
@@ -131,7 +99,7 @@ header and `registration.svg` keep their own ruler treatment on purpose.
 
 ---
 
-## 6. Add a new panel
+## 5. Add a new panel
 
 1. Copy the nearest existing panel, for example
    `cp assets/how_i_work.svg assets/shipping_log.svg`.
@@ -155,7 +123,7 @@ header and `registration.svg` keep their own ruler treatment on purpose.
 
 ---
 
-## 7. Cache busting
+## 6. Cache busting
 
 GitHub's camo proxy caches by full URL. When a file's bytes change, bump its `?v=` in
 `README.md` (currently `?v=8` on the four regenerated panels, older values elsewhere, see
@@ -163,7 +131,7 @@ GitHub's camo proxy caches by full URL. When a file's bytes change, bump its `?v
 
 ---
 
-## 8. Things that break the mat
+## 7. Things that break the mat
 
 | Symptom | Cause |
 |---|---|
@@ -171,7 +139,6 @@ GitHub's camo proxy caches by full URL. When a file's bytes change, bump its `?v
 | one panel scaled differently | `viewBox` width is not `1200` |
 | text in the wrong mono face | `@font-face` block edited or removed, or a glyph missing from the subset |
 | image will not refresh | `?v=` not bumped on that file |
-| bars spill past a WIP box | fill width > 220, or label moved past `x="228"` |
 | panel looks hollow at the bottom | height not reduced after removing a line |
 
 ---

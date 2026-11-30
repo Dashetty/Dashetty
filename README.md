@@ -7,7 +7,7 @@
 <img src="assets/divider_v2_offcuts.svg?v=1" width="100%" alt=""/>
 <img src="assets/offcuts.svg?v=1" width="100%" alt="Off-Cuts"/>
 <img src="assets/divider_v2_connect.svg?v=3" width="100%" alt=""/>
-<img src="assets/registration.svg?v=4" width="100%" alt="Registration marks: open to opportunities and collaborations"/>
+<img src="assets/registration.svg?v=5" width="100%" alt="Registration marks: open to opportunities and collaborations"/>
 </div>
 
 <p align="center">

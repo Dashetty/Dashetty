@@ -31,8 +31,6 @@ section is a full-width image that stacks with **no gap** between panels.
     ├── what_drives_me.svg       # 1200×238
     ├── divider_v2_offcuts.svg   # 1200×54    section label
     ├── offcuts.svg              # 1200×276   the personality panel
-    ├── divider_v2_current_cuts.svg
-    ├── currently_cutting.svg    # 1200×164   three dashed WIP boxes
     ├── divider_v2_connect.svg
     ├── registration.svg         # 1200×420   registration form
     ├── badge_portfolio.svg      # 280×48     centered, not full width
@@ -102,10 +100,10 @@ ruler/major-grid treatment because they are drawing instruments, not content pan
 |---|---|---|
 | base | `#0a1f14` | panel background |
 | grid | `#142e1f` | 12×12 hairline grid |
-| accent | `#7cb342` | titles, rules, progress fills |
+| accent | `#7cb342` | titles, rules, form chrome |
 | text | `#e8f5e9` | primary text |
 | text soft | `#aed581` | body text |
-| track | `#0f2e1c` | progress bar track |
+| card | `#0f2e1c` | form card fill |
 | border | `#1a3d2a` | panel / bar outlines |
 
 ---
@@ -115,10 +113,10 @@ ruler/major-grid treatment because they are drawing instruments, not content pan
 JetBrains Mono (SIL OFL 1.1) is embedded as base64 `@font-face` inside each SVG, so the
 mat renders identically everywhere instead of falling back to a system mono.
 
-- **Regular (400) only** in panels without bold text: `how_i_work.svg`,
-  `what_drives_me.svg`, `contributions.svg`.
+- **Regular (400) only** in every content panel: `how_i_work.svg`, `what_drives_me.svg`,
+  `offcuts.svg`, `registration.svg`, `contributions.svg`, `divider_v2_offcuts.svg`.
 - **Regular + Bold (700)** only where `font-weight="bold"` is actually used:
-  `currently_cutting.svg`. Everywhere else the 700 block was stripped.
+  `v2_header.svg`. Everywhere else the 700 block was stripped.
 - Text always sets `font-family="'JetBrains Mono', monospace"` so it matches.
 
 If a new glyph is introduced, regenerate the subsets from `assets/fonts/JetBrainsMono.ttf`
@@ -164,10 +162,8 @@ GitHub serves images through the camo proxy, keyed by URL. Bump the `?v=` query 
 | `what_drives_me.svg` | `?v=8` |
 | `divider_v2_offcuts.svg` | `?v=1` |
 | `offcuts.svg` | `?v=1` |
-| `divider_v2_current_cuts.svg` | `?v=3` |
-| `currently_cutting.svg` | `?v=8` |
 | `divider_v2_connect.svg` | `?v=3` |
-| `registration.svg` | `?v=4` |
+| `registration.svg` | `?v=5` |
 | `badge_portfolio.svg` | `?v=2` |
 | `footer.svg` | `?v=2` |
 
