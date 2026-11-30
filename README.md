@@ -6,8 +6,6 @@
 <img src="assets/what_drives_me.svg?v=8" width="100%" alt="What Drives Me"/>
 <img src="assets/divider_v2_offcuts.svg?v=1" width="100%" alt=""/>
 <img src="assets/offcuts.svg?v=1" width="100%" alt="Off-Cuts"/>
-<img src="assets/divider_v2_current_cuts.svg?v=3" width="100%" alt=""/>
-<img src="assets/currently_cutting.svg?v=8" width="100%" alt="Currently on the Mat"/>
 <img src="assets/divider_v2_connect.svg?v=3" width="100%" alt=""/>
 <img src="assets/registration.svg?v=4" width="100%" alt="Registration marks: open to opportunities and collaborations"/>
 </div>
