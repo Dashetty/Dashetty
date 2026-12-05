@@ -18,7 +18,7 @@
   <rect width="1200" height="242" fill="#0a1f14"/>
   <rect width="1200" height="242" fill="url(#contribGrid)"/>
 
-  <text x="600" y="26" class="hdr" text-anchor="middle" opacity="0.85">264 CONTRIBUTIONS · 71 ACTIVE DAYS · 1D STREAK · LAST 365 DAYS</text>
+  <text x="600" y="26" class="hdr" text-anchor="middle" opacity="0.85">276 CONTRIBUTIONS · 73 ACTIVE DAYS · 3D STREAK · LAST 365 DAYS</text>
   <line x1="360" y1="36" x2="840" y2="36" stroke="#7cb342" stroke-width="1" opacity="0.25"/>
 
   <text x="84" y="46" class="lbl" opacity="0.8">Nov</text>
@@ -407,7 +407,8 @@
   <rect x="1124" y="96" width="16" height="16" rx="2" class="c0"/>
   <rect x="1124" y="116" width="16" height="16" rx="2" class="c0"/>
   <rect x="1124" y="136" width="16" height="16" rx="2" class="c2"/>
-  <rect x="1124" y="156" width="16" height="16" rx="2" class="c0"/>
+  <rect x="1124" y="156" width="16" height="16" rx="2" class="c2"/>
+  <rect x="1124" y="176" width="16" height="16" rx="2" class="c4"/>
 
   <text x="547" y="224" class="lbl" text-anchor="end" opacity="0.7">LESS</text>
   <rect x="557" y="212" width="14" height="14" rx="2" class="c0"/>
