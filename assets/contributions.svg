@@ -406,6 +406,7 @@
   <rect x="1124" y="76" width="16" height="16" rx="2" class="c2"/>
   <rect x="1124" y="96" width="16" height="16" rx="2" class="c0"/>
   <rect x="1124" y="116" width="16" height="16" rx="2" class="c2"/>
+  <rect x="1124" y="136" width="16" height="16" rx="2" class="c0"/>
 
   <text x="547" y="224" class="lbl" text-anchor="end" opacity="0.7">LESS</text>
   <rect x="557" y="212" width="14" height="14" rx="2" class="c0"/>
