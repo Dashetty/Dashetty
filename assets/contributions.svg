@@ -18,7 +18,7 @@
   <rect width="1200" height="242" fill="#0a1f14"/>
   <rect width="1200" height="242" fill="url(#contribGrid)"/>
 
-  <text x="600" y="26" class="hdr" text-anchor="middle" opacity="0.85">306 CONTRIBUTIONS · 78 ACTIVE DAYS · 3D STREAK · LAST 365 DAYS</text>
+  <text x="600" y="26" class="hdr" text-anchor="middle" opacity="0.85">324 CONTRIBUTIONS · 79 ACTIVE DAYS · 4D STREAK · LAST 365 DAYS</text>
   <line x1="360" y1="36" x2="840" y2="36" stroke="#7cb342" stroke-width="1" opacity="0.25"/>
 
   <text x="84" y="46" class="lbl" opacity="0.8">Dec</text>
@@ -137,7 +137,7 @@
   <rect x="344" y="156" width="16" height="16" rx="2" class="c0"/>
   <rect x="344" y="176" width="16" height="16" rx="2" class="c0"/>
   <rect x="364" y="56" width="16" height="16" rx="2" class="c0"/>
-  <rect x="364" y="76" width="16" height="16" rx="2" class="c2"/>
+  <rect x="364" y="76" width="16" height="16" rx="2" class="c1"/>
   <rect x="364" y="96" width="16" height="16" rx="2" class="c0"/>
   <rect x="364" y="116" width="16" height="16" rx="2" class="c0"/>
   <rect x="364" y="136" width="16" height="16" rx="2" class="c0"/>
@@ -189,32 +189,32 @@
   <rect x="504" y="76" width="16" height="16" rx="2" class="c0"/>
   <rect x="504" y="96" width="16" height="16" rx="2" class="c0"/>
   <rect x="504" y="116" width="16" height="16" rx="2" class="c0"/>
-  <rect x="504" y="136" width="16" height="16" rx="2" class="c2"/>
+  <rect x="504" y="136" width="16" height="16" rx="2" class="c1"/>
   <rect x="504" y="156" width="16" height="16" rx="2" class="c0"/>
   <rect x="504" y="176" width="16" height="16" rx="2" class="c0"/>
   <rect x="524" y="56" width="16" height="16" rx="2" class="c0"/>
   <rect x="524" y="76" width="16" height="16" rx="2" class="c0"/>
-  <rect x="524" y="96" width="16" height="16" rx="2" class="c2"/>
+  <rect x="524" y="96" width="16" height="16" rx="2" class="c1"/>
   <rect x="524" y="116" width="16" height="16" rx="2" class="c1"/>
   <rect x="524" y="136" width="16" height="16" rx="2" class="c0"/>
-  <rect x="524" y="156" width="16" height="16" rx="2" class="c2"/>
+  <rect x="524" y="156" width="16" height="16" rx="2" class="c1"/>
   <rect x="524" y="176" width="16" height="16" rx="2" class="c1"/>
   <rect x="544" y="56" width="16" height="16" rx="2" class="c0"/>
-  <rect x="544" y="76" width="16" height="16" rx="2" class="c4"/>
+  <rect x="544" y="76" width="16" height="16" rx="2" class="c3"/>
   <rect x="544" y="96" width="16" height="16" rx="2" class="c2"/>
   <rect x="544" y="116" width="16" height="16" rx="2" class="c1"/>
-  <rect x="544" y="136" width="16" height="16" rx="2" class="c2"/>
-  <rect x="544" y="156" width="16" height="16" rx="2" class="c3"/>
-  <rect x="544" y="176" width="16" height="16" rx="2" class="c2"/>
-  <rect x="564" y="56" width="16" height="16" rx="2" class="c2"/>
-  <rect x="564" y="76" width="16" height="16" rx="2" class="c2"/>
+  <rect x="544" y="136" width="16" height="16" rx="2" class="c1"/>
+  <rect x="544" y="156" width="16" height="16" rx="2" class="c2"/>
+  <rect x="544" y="176" width="16" height="16" rx="2" class="c1"/>
+  <rect x="564" y="56" width="16" height="16" rx="2" class="c1"/>
+  <rect x="564" y="76" width="16" height="16" rx="2" class="c1"/>
   <rect x="564" y="96" width="16" height="16" rx="2" class="c1"/>
   <rect x="564" y="116" width="16" height="16" rx="2" class="c0"/>
-  <rect x="564" y="136" width="16" height="16" rx="2" class="c3"/>
+  <rect x="564" y="136" width="16" height="16" rx="2" class="c2"/>
   <rect x="564" y="156" width="16" height="16" rx="2" class="c0"/>
   <rect x="564" y="176" width="16" height="16" rx="2" class="c0"/>
   <rect x="584" y="56" width="16" height="16" rx="2" class="c0"/>
-  <rect x="584" y="76" width="16" height="16" rx="2" class="c3"/>
+  <rect x="584" y="76" width="16" height="16" rx="2" class="c2"/>
   <rect x="584" y="96" width="16" height="16" rx="2" class="c0"/>
   <rect x="584" y="116" width="16" height="16" rx="2" class="c0"/>
   <rect x="584" y="136" width="16" height="16" rx="2" class="c0"/>
@@ -224,7 +224,7 @@
   <rect x="604" y="76" width="16" height="16" rx="2" class="c0"/>
   <rect x="604" y="96" width="16" height="16" rx="2" class="c0"/>
   <rect x="604" y="116" width="16" height="16" rx="2" class="c0"/>
-  <rect x="604" y="136" width="16" height="16" rx="2" class="c2"/>
+  <rect x="604" y="136" width="16" height="16" rx="2" class="c1"/>
   <rect x="604" y="156" width="16" height="16" rx="2" class="c0"/>
   <rect x="604" y="176" width="16" height="16" rx="2" class="c0"/>
   <rect x="624" y="56" width="16" height="16" rx="2" class="c0"/>
@@ -249,11 +249,11 @@
   <rect x="664" y="156" width="16" height="16" rx="2" class="c0"/>
   <rect x="664" y="176" width="16" height="16" rx="2" class="c0"/>
   <rect x="684" y="56" width="16" height="16" rx="2" class="c0"/>
-  <rect x="684" y="76" width="16" height="16" rx="2" class="c2"/>
+  <rect x="684" y="76" width="16" height="16" rx="2" class="c1"/>
   <rect x="684" y="96" width="16" height="16" rx="2" class="c0"/>
   <rect x="684" y="116" width="16" height="16" rx="2" class="c0"/>
   <rect x="684" y="136" width="16" height="16" rx="2" class="c0"/>
-  <rect x="684" y="156" width="16" height="16" rx="2" class="c2"/>
+  <rect x="684" y="156" width="16" height="16" rx="2" class="c1"/>
   <rect x="684" y="176" width="16" height="16" rx="2" class="c0"/>
   <rect x="704" y="56" width="16" height="16" rx="2" class="c0"/>
   <rect x="704" y="76" width="16" height="16" rx="2" class="c0"/>
@@ -267,15 +267,15 @@
   <rect x="724" y="96" width="16" height="16" rx="2" class="c0"/>
   <rect x="724" y="116" width="16" height="16" rx="2" class="c0"/>
   <rect x="724" y="136" width="16" height="16" rx="2" class="c0"/>
-  <rect x="724" y="156" width="16" height="16" rx="2" class="c3"/>
+  <rect x="724" y="156" width="16" height="16" rx="2" class="c2"/>
   <rect x="724" y="176" width="16" height="16" rx="2" class="c1"/>
-  <rect x="744" y="56" width="16" height="16" rx="2" class="c4"/>
-  <rect x="744" y="76" width="16" height="16" rx="2" class="c3"/>
+  <rect x="744" y="56" width="16" height="16" rx="2" class="c3"/>
+  <rect x="744" y="76" width="16" height="16" rx="2" class="c2"/>
   <rect x="744" y="96" width="16" height="16" rx="2" class="c0"/>
-  <rect x="744" y="116" width="16" height="16" rx="2" class="c2"/>
-  <rect x="744" y="136" width="16" height="16" rx="2" class="c3"/>
-  <rect x="744" y="156" width="16" height="16" rx="2" class="c3"/>
-  <rect x="744" y="176" width="16" height="16" rx="2" class="c3"/>
+  <rect x="744" y="116" width="16" height="16" rx="2" class="c1"/>
+  <rect x="744" y="136" width="16" height="16" rx="2" class="c2"/>
+  <rect x="744" y="156" width="16" height="16" rx="2" class="c2"/>
+  <rect x="744" y="176" width="16" height="16" rx="2" class="c2"/>
   <rect x="764" y="56" width="16" height="16" rx="2" class="c0"/>
   <rect x="764" y="76" width="16" height="16" rx="2" class="c0"/>
   <rect x="764" y="96" width="16" height="16" rx="2" class="c0"/>
@@ -305,14 +305,14 @@
   <rect x="824" y="156" width="16" height="16" rx="2" class="c1"/>
   <rect x="824" y="176" width="16" height="16" rx="2" class="c0"/>
   <rect x="844" y="56" width="16" height="16" rx="2" class="c1"/>
-  <rect x="844" y="76" width="16" height="16" rx="2" class="c2"/>
+  <rect x="844" y="76" width="16" height="16" rx="2" class="c1"/>
   <rect x="844" y="96" width="16" height="16" rx="2" class="c0"/>
   <rect x="844" y="116" width="16" height="16" rx="2" class="c1"/>
   <rect x="844" y="136" width="16" height="16" rx="2" class="c1"/>
   <rect x="844" y="156" width="16" height="16" rx="2" class="c1"/>
   <rect x="844" y="176" width="16" height="16" rx="2" class="c0"/>
   <rect x="864" y="56" width="16" height="16" rx="2" class="c1"/>
-  <rect x="864" y="76" width="16" height="16" rx="2" class="c2"/>
+  <rect x="864" y="76" width="16" height="16" rx="2" class="c1"/>
   <rect x="864" y="96" width="16" height="16" rx="2" class="c0"/>
   <rect x="864" y="116" width="16" height="16" rx="2" class="c0"/>
   <rect x="864" y="136" width="16" height="16" rx="2" class="c1"/>
@@ -355,17 +355,17 @@
   <rect x="964" y="176" width="16" height="16" rx="2" class="c1"/>
   <rect x="984" y="56" width="16" height="16" rx="2" class="c4"/>
   <rect x="984" y="76" width="16" height="16" rx="2" class="c0"/>
-  <rect x="984" y="96" width="16" height="16" rx="2" class="c2"/>
-  <rect x="984" y="116" width="16" height="16" rx="2" class="c2"/>
+  <rect x="984" y="96" width="16" height="16" rx="2" class="c1"/>
+  <rect x="984" y="116" width="16" height="16" rx="2" class="c1"/>
   <rect x="984" y="136" width="16" height="16" rx="2" class="c1"/>
-  <rect x="984" y="156" width="16" height="16" rx="2" class="c2"/>
+  <rect x="984" y="156" width="16" height="16" rx="2" class="c1"/>
   <rect x="984" y="176" width="16" height="16" rx="2" class="c1"/>
   <rect x="1004" y="56" width="16" height="16" rx="2" class="c0"/>
   <rect x="1004" y="76" width="16" height="16" rx="2" class="c2"/>
   <rect x="1004" y="96" width="16" height="16" rx="2" class="c1"/>
   <rect x="1004" y="116" width="16" height="16" rx="2" class="c1"/>
-  <rect x="1004" y="136" width="16" height="16" rx="2" class="c2"/>
-  <rect x="1004" y="156" width="16" height="16" rx="2" class="c2"/>
+  <rect x="1004" y="136" width="16" height="16" rx="2" class="c1"/>
+  <rect x="1004" y="156" width="16" height="16" rx="2" class="c1"/>
   <rect x="1004" y="176" width="16" height="16" rx="2" class="c0"/>
   <rect x="1024" y="56" width="16" height="16" rx="2" class="c0"/>
   <rect x="1024" y="76" width="16" height="16" rx="2" class="c0"/>
@@ -377,32 +377,33 @@
   <rect x="1044" y="56" width="16" height="16" rx="2" class="c0"/>
   <rect x="1044" y="76" width="16" height="16" rx="2" class="c0"/>
   <rect x="1044" y="96" width="16" height="16" rx="2" class="c0"/>
-  <rect x="1044" y="116" width="16" height="16" rx="2" class="c3"/>
+  <rect x="1044" y="116" width="16" height="16" rx="2" class="c2"/>
   <rect x="1044" y="136" width="16" height="16" rx="2" class="c0"/>
-  <rect x="1044" y="156" width="16" height="16" rx="2" class="c3"/>
+  <rect x="1044" y="156" width="16" height="16" rx="2" class="c2"/>
   <rect x="1044" y="176" width="16" height="16" rx="2" class="c0"/>
   <rect x="1064" y="56" width="16" height="16" rx="2" class="c0"/>
   <rect x="1064" y="76" width="16" height="16" rx="2" class="c0"/>
-  <rect x="1064" y="96" width="16" height="16" rx="2" class="c2"/>
+  <rect x="1064" y="96" width="16" height="16" rx="2" class="c1"/>
   <rect x="1064" y="116" width="16" height="16" rx="2" class="c0"/>
   <rect x="1064" y="136" width="16" height="16" rx="2" class="c0"/>
-  <rect x="1064" y="156" width="16" height="16" rx="2" class="c2"/>
-  <rect x="1064" y="176" width="16" height="16" rx="2" class="c2"/>
+  <rect x="1064" y="156" width="16" height="16" rx="2" class="c1"/>
+  <rect x="1064" y="176" width="16" height="16" rx="2" class="c1"/>
   <rect x="1084" y="56" width="16" height="16" rx="2" class="c1"/>
-  <rect x="1084" y="76" width="16" height="16" rx="2" class="c3"/>
+  <rect x="1084" y="76" width="16" height="16" rx="2" class="c2"/>
   <rect x="1084" y="96" width="16" height="16" rx="2" class="c0"/>
   <rect x="1084" y="116" width="16" height="16" rx="2" class="c0"/>
-  <rect x="1084" y="136" width="16" height="16" rx="2" class="c2"/>
-  <rect x="1084" y="156" width="16" height="16" rx="2" class="c2"/>
-  <rect x="1084" y="176" width="16" height="16" rx="2" class="c4"/>
-  <rect x="1104" y="56" width="16" height="16" rx="2" class="c3"/>
-  <rect x="1104" y="76" width="16" height="16" rx="2" class="c2"/>
+  <rect x="1084" y="136" width="16" height="16" rx="2" class="c1"/>
+  <rect x="1084" y="156" width="16" height="16" rx="2" class="c1"/>
+  <rect x="1084" y="176" width="16" height="16" rx="2" class="c3"/>
+  <rect x="1104" y="56" width="16" height="16" rx="2" class="c2"/>
+  <rect x="1104" y="76" width="16" height="16" rx="2" class="c1"/>
   <rect x="1104" y="96" width="16" height="16" rx="2" class="c0"/>
   <rect x="1104" y="116" width="16" height="16" rx="2" class="c2"/>
   <rect x="1104" y="136" width="16" height="16" rx="2" class="c0"/>
-  <rect x="1104" y="156" width="16" height="16" rx="2" class="c4"/>
+  <rect x="1104" y="156" width="16" height="16" rx="2" class="c2"/>
   <rect x="1104" y="176" width="16" height="16" rx="2" class="c1"/>
   <rect x="1124" y="56" width="16" height="16" rx="2" class="c1"/>
+  <rect x="1124" y="76" width="16" height="16" rx="2" class="c4"/>
 
   <text x="547" y="224" class="lbl" text-anchor="end" opacity="0.7">LESS</text>
   <rect x="557" y="212" width="14" height="14" rx="2" class="c0"/>
