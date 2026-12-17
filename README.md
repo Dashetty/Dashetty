@@ -11,7 +11,7 @@
 </div>
 
 <p align="center">
-  <a href="https://github.com/Dashetty/Hardeep-Shetty-Portfolio">
+  <a href="https://hds-portfolio-website.vercel.app/">
     <img src="assets/badge_portfolio.svg?v=2" alt="Portfolio"/>
   </a>
 </p>
@@ -25,7 +25,7 @@
 
 **Hardeep Dilip Shetty (`@Dashetty`)**: _Measure twice, cut once, ship always._
 
-- **Portfolio:** [Hardeep-Shetty-Portfolio](https://github.com/Dashetty/Hardeep-Shetty-Portfolio)
+- **Portfolio:** [hds-portfolio-website.vercel.app](https://hds-portfolio-website.vercel.app/)
 - **Status:** Open to opportunities & collaborations
 
 </details>
