@@ -28,9 +28,8 @@ section is a full-width image that stacks with **no gap** between panels.
     ├── v2_header.svg            # 1200×400   banner + ruler
     ├── workbench.svg            # 1200×600   generated, never hand-edited
     ├── divider_v2_workbench.svg # 1200×54    section label
-    ├── what_drives_me.svg       # 1200×238
     ├── divider_v2_offcuts.svg   # 1200×54    section label
-    ├── offcuts.svg              # 1200×276   the personality panel
+    ├── offcuts.svg              # 1200×276   WHAT I'M LIKE, five lines
     ├── divider_v2_connect.svg
     ├── registration.svg         # 1200×420   registration form
     ├── badge_portfolio.svg      # 280×48     centered, not full width
@@ -45,8 +44,7 @@ section is a full-width image that stacks with **no gap** between panels.
 
 ```html
 <div align="center" style="line-height:0;">
-<img src="assets/workbench.svg?v=2" width="100%" alt="Contribution calendar and how I work"/>
-<img src="assets/what_drives_me.svg?v=9" width="100%" alt="What Drives Me"/>
+<img src="assets/workbench.svg?v=3" width="100%" alt="Contribution calendar and how I work"/>
 </div>
 ```
 
@@ -113,8 +111,8 @@ ruler/major-grid treatment because they are drawing instruments, not content pan
 JetBrains Mono (SIL OFL 1.1) is embedded as base64 `@font-face` inside each SVG, so the
 mat renders identically everywhere instead of falling back to a system mono.
 
-- **Regular (400) only** in every content panel: `workbench.svg`, `what_drives_me.svg`,
-  `offcuts.svg`, `registration.svg`, `divider_v2_offcuts.svg`.
+- **Regular (400) only** in every content panel: `workbench.svg`, `offcuts.svg`,
+  `registration.svg`, `divider_v2_offcuts.svg`.
 - **Regular + Bold (700)** only where `font-weight="bold"` is actually used:
   `v2_header.svg`. Everywhere else the 700 block was stripped.
 - Text always sets `font-family="'JetBrains Mono', monospace"` so it matches.
@@ -141,11 +139,11 @@ dashed cut line (`16..584` and `616..1184`):
   weekday labels in the gutter. There is deliberately **no headline, no totals, no streak
   line and no `LESS`/`MORE` legend** — the grid and its five-step ramp say it. Weekday and
   month labels are data, not captions, and stay.
-- **Right square, HOW I WORK.** Larger type than the full-width panels, because the tile is
-  read at half width on a phone: **32px title**, rule 256 wide, **30px body on a 52px
-  pitch**, every line at most 26 characters so it clears the 64px inset. The block is
-  centred vertically and the copies are broken into beats so the square is filled. The copy
-  is the `HOW_I_WORK` list at the top of `scripts/workbench.py`; edit it there.
+- **Right square, HOW I ACTUALLY WORK.** Larger type than the full-width panels, because
+  the tile is read at half width on a phone: **32px title**, rule 256 wide, **40px body on
+  a 62px pitch**, every line at most 19 characters so it clears the 64px inset. Four beats,
+  the block centred vertically. Both the title (`TITLE`) and the copy (`HOW_I_WORK`) live at
+  the top of `scripts/workbench.py`; edit them there.
 
 Data comes from `https://github.com/users/Dashetty/contributions` (public HTML, no auth).
 Every `<td>` is read independently for `data-date` and `data-level`, so attribute order
@@ -165,11 +163,10 @@ GitHub serves images through the camo proxy, keyed by URL. Bump the `?v=` query 
 | File | Current |
 |---|---|
 | `v2_header.svg` | `?v=2` |
-| `workbench.svg` | `?v=2` |
+| `workbench.svg` | `?v=3` |
 | `divider_v2_workbench.svg` | `?v=3` |
-| `what_drives_me.svg` | `?v=9` |
-| `divider_v2_offcuts.svg` | `?v=1` |
-| `offcuts.svg` | `?v=1` |
+| `divider_v2_offcuts.svg` | `?v=2` |
+| `offcuts.svg` | `?v=2` |
 | `divider_v2_connect.svg` | `?v=3` |
 | `registration.svg` | `?v=5` |
 | `badge_portfolio.svg` | `?v=2` |

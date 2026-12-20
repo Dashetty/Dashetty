@@ -102,7 +102,7 @@ header and `registration.svg` keep their own ruler treatment on purpose.
 ## 5. Add a new panel
 
 1. Copy the nearest existing panel, for example
-   `cp assets/what_drives_me.svg assets/shipping_log.svg`.
+   `cp assets/offcuts.svg assets/shipping_log.svg`.
 2. Keep `viewBox="0 0 1200 {height}"` and set both background rects to the same height.
 3. Replace the copy, keep `x="64"`, `font-size="20"` and the 38px pitch.
 4. Height = last text baseline + ~28. Example: baselines at 96/134/172 → height `200`.

@@ -36,7 +36,7 @@ The drawing carries the meaning; the text only says what a drawing cannot.
 |---|---|
 | viewBox width | `1200` (badge is the only exception: `280×48`) |
 | workbench row | `workbench.svg` 1200×600: two 600×600 cut squares, calendar left, HOW I WORK right |
-| tile type | the workbench squares set type larger than the full-width panels: title 32px, body 30px on a 52px pitch, 26 characters a line, so it survives a phone. Labels 13px |
+| tile type | the workbench squares set type larger than the full-width panels: title 32px, body 40px on a 62px pitch, 19 characters a line, so it survives a phone. Labels 13px |
 | side inset | `64px`, text starts at `x="64"`, nothing past `1136` |
 | background | `#0a1f14` base rect, one `12×12` grid `#142e1f` `stroke-width="0.4"` |
 | panel title | `y="44"`, 22px, `letter-spacing="3"`, `#7cb342`; rule `64→320` at `y="60"` |

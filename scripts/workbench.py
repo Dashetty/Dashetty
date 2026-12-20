@@ -44,20 +44,19 @@ MONTH_NAMES = [
 ]
 
 # right square
+TITLE = "HOW I ACTUALLY WORK"
+
 HOW_I_WORK = [
-    "Start something,",
-    "I finish it.",
-    "Loose ends bug me.",
-    "Off by 2px? I notice it.",
-    "I build in the open.",
-    "Repos public.",
-    "Feedback welcome.",
+    "Loose ends bug me,",
+    "so I finish things.",
+    "Off by 2px?",
+    "I notice it.",
 ]
 
 # right-square type: sized to read on a phone and to fill the square
 TITLE_SIZE = 32
-BODY_SIZE = 30
-LINE_STEP = 52
+BODY_SIZE = 40
+LINE_STEP = 62
 
 
 def font_face_400():
@@ -154,7 +153,7 @@ def how_i_work_svg():
         for i, t in enumerate(HOW_I_WORK)
     )
     return (
-        f'  <text x="{x}" y="{title_y}" class="title">HOW I WORK</text>\n'
+        f'  <text x="{x}" y="{title_y}" class="title">{TITLE}</text>\n'
         f'  <line x1="{x}" y1="{title_y + rule_gap}" x2="{x + 256}" y2="{title_y + rule_gap}" '
         f'stroke="{PALETTE["accent"]}" stroke-width="2" opacity="0.5"/>\n'
         f"{lines}"
