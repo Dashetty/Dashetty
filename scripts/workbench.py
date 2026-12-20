@@ -45,12 +45,19 @@ MONTH_NAMES = [
 
 # right square
 HOW_I_WORK = [
-    "Start something, I finish it.",
+    "Start something,",
+    "I finish it.",
     "Loose ends bug me.",
-    "Off by 2px and I can't let it go.",
+    "Off by 2px? I notice it.",
     "I build in the open.",
-    "Repos public, feedback welcome.",
+    "Repos public.",
+    "Feedback welcome.",
 ]
+
+# right-square type: sized to read on a phone and to fill the square
+TITLE_SIZE = 32
+BODY_SIZE = 30
+LINE_STEP = 52
 
 
 def font_face_400():
@@ -101,7 +108,7 @@ def calendar_svg(days):
 
     grid_w = WEEKS * PITCH - GAP
     grid_h = 7 * PITCH - GAP
-    label_w = 26
+    label_w = 30
     block_w = label_w + grid_w
     x0 = INSET + (TILE - 2 * INSET - block_w) // 2
     grid_left = x0 + label_w
@@ -121,7 +128,7 @@ def calendar_svg(days):
         for (week, row), level in sorted(grid.items())
     )
     weekdays = "\n".join(
-        f'  <text x="{grid_left - 10}" y="{grid_top + row * PITCH + CELL - 12}" '
+        f'  <text x="{grid_left - 6}" y="{grid_top + row * PITCH + CELL - 13}" '
         f'class="lbl" text-anchor="end" opacity="0.75">{label}</text>'
         for row, label in [(0, "Sun"), (1, "Mon"), (3, "Wed"), (5, "Fri")]
     )
@@ -134,17 +141,21 @@ def calendar_svg(days):
 
 def how_i_work_svg():
     x = TILE + INSET
-    step = 38
-    mass = 52 + (len(HOW_I_WORK) - 1) * step
-    title_y = (TILE - mass) // 2 + 4
-    first_line = title_y + 52
+    cap = 26              # cap height of the 32px title
+    rule_gap = 18         # title baseline -> rule
+    line_gap = 44         # rule -> first body baseline
+    tail = 8              # descender room
+    mass = cap + rule_gap + line_gap + (len(HOW_I_WORK) - 1) * LINE_STEP + tail
+    start = (TILE - mass) // 2
+    title_y = start + cap
+    first_line = title_y + rule_gap + line_gap
     lines = "\n".join(
-        f'  <text x="{x}" y="{first_line + i * step}" class="body">{t}</text>'
+        f'  <text x="{x}" y="{first_line + i * LINE_STEP}" class="body">{t}</text>'
         for i, t in enumerate(HOW_I_WORK)
     )
     return (
         f'  <text x="{x}" y="{title_y}" class="title">HOW I WORK</text>\n'
-        f'  <line x1="{x}" y1="{title_y + 16}" x2="{x + 256}" y2="{title_y + 16}" '
+        f'  <line x1="{x}" y1="{title_y + rule_gap}" x2="{x + 256}" y2="{title_y + rule_gap}" '
         f'stroke="{PALETTE["accent"]}" stroke-width="2" opacity="0.5"/>\n'
         f"{lines}"
     )
@@ -171,9 +182,9 @@ def build_svg(days):
     </pattern>
   </defs>
   <style>
-{font_face_400()}    .lbl {{ font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: {PALETTE["accent"]}; }}
-    .title {{ font-family: 'JetBrains Mono', monospace; font-size: 22px; fill: {PALETTE["accent"]}; letter-spacing: 2px; }}
-    .body {{ font-family: 'JetBrains Mono', monospace; font-size: 20px; fill: {PALETTE["soft"]}; }}
+{font_face_400()}    .lbl {{ font-family: 'JetBrains Mono', monospace; font-size: 13px; fill: {PALETTE["accent"]}; }}
+    .title {{ font-family: 'JetBrains Mono', monospace; font-size: {TITLE_SIZE}px; fill: {PALETTE["accent"]}; letter-spacing: 2px; }}
+    .body {{ font-family: 'JetBrains Mono', monospace; font-size: {BODY_SIZE}px; fill: {PALETTE["soft"]}; }}
 {level_css}
   </style>
 

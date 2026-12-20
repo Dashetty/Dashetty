@@ -45,7 +45,7 @@ section is a full-width image that stacks with **no gap** between panels.
 
 ```html
 <div align="center" style="line-height:0;">
-<img src="assets/workbench.svg?v=1" width="100%" alt="Contribution calendar and how I work"/>
+<img src="assets/workbench.svg?v=2" width="100%" alt="Contribution calendar and how I work"/>
 <img src="assets/what_drives_me.svg?v=9" width="100%" alt="What Drives Me"/>
 </div>
 ```
@@ -137,13 +137,15 @@ The panel is **two 600×600 cut squares** side by side on the mat, each outlined
 dashed cut line (`16..584` and `616..1184`):
 
 - **Left square, the calendar.** The last **nine week-columns** (63 days ending this week,
-  aligned to Sunday). 42px cells, 8px gaps, month labels over the columns, weekday labels
-  in the gutter. There is deliberately **no headline, no totals, no streak line and no
-  `LESS`/`MORE` legend** — the grid and its five-step ramp say it. Weekday and month
-  labels are data, not captions, and stay.
-- **Right square, HOW I WORK.** Title at the tile's `x + 64`, rule 256 wide, body lines on
-  the 38px pitch, the whole block centred vertically in the square. The copy is the
-  `HOW_I_WORK` list at the top of `scripts/workbench.py`; edit it there.
+  aligned to Sunday). 42px cells, 8px gaps, 13px month labels over the columns, 13px
+  weekday labels in the gutter. There is deliberately **no headline, no totals, no streak
+  line and no `LESS`/`MORE` legend** — the grid and its five-step ramp say it. Weekday and
+  month labels are data, not captions, and stay.
+- **Right square, HOW I WORK.** Larger type than the full-width panels, because the tile is
+  read at half width on a phone: **32px title**, rule 256 wide, **30px body on a 52px
+  pitch**, every line at most 26 characters so it clears the 64px inset. The block is
+  centred vertically and the copies are broken into beats so the square is filled. The copy
+  is the `HOW_I_WORK` list at the top of `scripts/workbench.py`; edit it there.
 
 Data comes from `https://github.com/users/Dashetty/contributions` (public HTML, no auth).
 Every `<td>` is read independently for `data-date` and `data-level`, so attribute order
@@ -163,7 +165,7 @@ GitHub serves images through the camo proxy, keyed by URL. Bump the `?v=` query 
 | File | Current |
 |---|---|
 | `v2_header.svg` | `?v=2` |
-| `workbench.svg` | `?v=1` |
+| `workbench.svg` | `?v=2` |
 | `divider_v2_workbench.svg` | `?v=3` |
 | `what_drives_me.svg` | `?v=9` |
 | `divider_v2_offcuts.svg` | `?v=1` |
