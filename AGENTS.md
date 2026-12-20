@@ -13,8 +13,9 @@ The drawing carries the meaning; the text only says what a drawing cannot.
   `252 CONTRIBUTIONS · 69 ACTIVE DAYS · 3D STREAK · LAST 365 DAYS` above a grid that
   already showed exactly that. It is gone, and so are the `LESS` / `MORE` legend words.
 - No decorative status chrome: `[ READY ]`, `→ all systems go`, `FORM v2.1 / 2026`,
-  `CUTTING MAT 100×30 CM`. Rulers, ticks, registration marks and the grid stay, because
-  they are the mat; slogans taped onto it do not.
+  `CUTTING MAT 100×30 CM`. Rulers, ticks and the grid stay, because they are the mat;
+  slogans taped onto it do not. The registration marks went when the registration panel
+  went: chrome that only decorates the edges goes with its panel.
 - One idea per panel. A panel that needs a caption to be understood is not finished.
 - Data labels (month names, weekday names, ruler ticks) are geometry, not captions. They
   stay; sentences about the data do not.

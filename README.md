@@ -4,8 +4,6 @@
 <img src="assets/workbench.svg?v=3" width="100%" alt="Contribution calendar, last two months, and how I actually work"/>
 <img src="assets/divider_v2_offcuts.svg?v=2" width="100%" alt=""/>
 <img src="assets/offcuts.svg?v=2" width="100%" alt="What I'm Like"/>
-<img src="assets/divider_v2_connect.svg?v=3" width="100%" alt=""/>
-<img src="assets/registration.svg?v=5" width="100%" alt="Registration marks: open to opportunities and collaborations"/>
 </div>
 
 <p align="center">

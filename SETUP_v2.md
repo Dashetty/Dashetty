@@ -30,8 +30,6 @@ section is a full-width image that stacks with **no gap** between panels.
     ├── divider_v2_workbench.svg # 1200×54    section label
     ├── divider_v2_offcuts.svg   # 1200×54    section label
     ├── offcuts.svg              # 1200×276   WHAT I'M LIKE, five lines
-    ├── divider_v2_connect.svg
-    ├── registration.svg         # 1200×420   registration form
     ├── badge_portfolio.svg      # 280×48     centered, not full width
     └── footer.svg               # 1200×100
 ```
@@ -89,8 +87,8 @@ rest of the mat and every edge stops matching.
 <rect width="1200" height="200" fill="url(#panelGrid)"/>
 ```
 
-Do not add a second, coarser grid. The header and `registration.svg` keep their own
-ruler/major-grid treatment because they are drawing instruments, not content panels.
+Do not add a second, coarser grid. The header keeps its own ruler treatment because it is
+a drawing instrument, not a content panel.
 
 ### Palette
 
@@ -98,11 +96,11 @@ ruler/major-grid treatment because they are drawing instruments, not content pan
 |---|---|---|
 | base | `#0a1f14` | panel background |
 | grid | `#142e1f` | 12×12 hairline grid |
-| accent | `#7cb342` | titles, rules, form chrome |
+| accent | `#7cb342` | titles, rules, ticks |
 | text | `#e8f5e9` | primary text |
 | text soft | `#aed581` | body text |
-| card | `#0f2e1c` | form card fill |
-| border | `#1a3d2a` | panel / bar outlines |
+| card | `#0f2e1c` | quiet fills (empty calendar cells, badge body) |
+| border | `#1a3d2a` | outlines and the header's inner grid |
 
 ---
 
@@ -112,7 +110,7 @@ JetBrains Mono (SIL OFL 1.1) is embedded as base64 `@font-face` inside each SVG,
 mat renders identically everywhere instead of falling back to a system mono.
 
 - **Regular (400) only** in every content panel: `workbench.svg`, `offcuts.svg`,
-  `registration.svg`, `divider_v2_offcuts.svg`.
+  `divider_v2_offcuts.svg`.
 - **Regular + Bold (700)** only where `font-weight="bold"` is actually used:
   `v2_header.svg`. Everywhere else the 700 block was stripped.
 - Text always sets `font-family="'JetBrains Mono', monospace"` so it matches.
@@ -167,8 +165,6 @@ GitHub serves images through the camo proxy, keyed by URL. Bump the `?v=` query 
 | `divider_v2_workbench.svg` | `?v=3` |
 | `divider_v2_offcuts.svg` | `?v=2` |
 | `offcuts.svg` | `?v=2` |
-| `divider_v2_connect.svg` | `?v=3` |
-| `registration.svg` | `?v=5` |
 | `badge_portfolio.svg` | `?v=2` |
 | `footer.svg` | `?v=2` |
 

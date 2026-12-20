@@ -95,7 +95,7 @@ One pattern, one rect. The pattern is identical in every content panel:
 ```
 
 Do not add a second coarser grid (`majorGrid` was removed for exactly this reason). The
-header and `registration.svg` keep their own ruler treatment on purpose.
+header keeps its own ruler treatment on purpose.
 
 ---
 
