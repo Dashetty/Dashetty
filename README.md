@@ -1,9 +1,8 @@
 <div align="center" style="line-height:0;">
 <img src="assets/v2_header.svg?v=2" width="100%" alt="Hardeep Dilip Shetty: Measure twice, cut once, ship always"/>
-<img src="assets/contributions.svg?v=8" width="100%" alt="Contribution calendar, last 365 days"/>
 <img src="assets/divider_v2_workbench.svg?v=3" width="100%" alt=""/>
-<img src="assets/how_i_work.svg?v=8" width="100%" alt="How I Work"/>
-<img src="assets/what_drives_me.svg?v=8" width="100%" alt="What Drives Me"/>
+<img src="assets/workbench.svg?v=1" width="100%" alt="Contribution calendar, last two months, and how I work"/>
+<img src="assets/what_drives_me.svg?v=9" width="100%" alt="What Drives Me"/>
 <img src="assets/divider_v2_offcuts.svg?v=1" width="100%" alt=""/>
 <img src="assets/offcuts.svg?v=1" width="100%" alt="Off-Cuts"/>
 <img src="assets/divider_v2_connect.svg?v=3" width="100%" alt=""/>

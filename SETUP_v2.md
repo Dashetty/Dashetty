@@ -12,11 +12,12 @@ section is a full-width image that stacks with **no gap** between panels.
 ├── README.md                  # stacks the SVGs, nothing else
 ├── SETUP_v2.md                # this file
 ├── SVG_EDIT_CHEAT_SHEET.md    # how to edit an SVG by hand
+├── AGENTS.md                  # copy voice, geometry contract, process rules
 ├── .gitignore                 # keeps reference/ and Python cache out of git
 ├── .github/workflows/
-│   └── contributions.yml      # daily refresh of the contribution calendar
+│   └── workbench.yml          # daily refresh of the workbench panel
 ├── scripts/
-│   └── contributions.py       # generates assets/contributions.svg
+│   └── workbench.py           # generates assets/workbench.svg
 └── assets/
     ├── fonts/
     │   ├── jetbrainsmono-400.woff2   # subset, embedded in every panel
@@ -25,9 +26,8 @@ section is a full-width image that stacks with **no gap** between panels.
     │   ├── JetBrainsMono.ttf         # full face, source for new subsets
     │   └── OFL.txt                   # SIL OFL 1.1
     ├── v2_header.svg            # 1200×400   banner + ruler
-    ├── contributions.svg        # 1200×243   generated, never hand-edited
+    ├── workbench.svg            # 1200×600   generated, never hand-edited
     ├── divider_v2_workbench.svg # 1200×54    section label
-    ├── how_i_work.svg           # 1200×200
     ├── what_drives_me.svg       # 1200×238
     ├── divider_v2_offcuts.svg   # 1200×54    section label
     ├── offcuts.svg              # 1200×276   the personality panel
@@ -45,8 +45,8 @@ section is a full-width image that stacks with **no gap** between panels.
 
 ```html
 <div align="center" style="line-height:0;">
-<img src="assets/how_i_work.svg?v=8" width="100%" alt="How I Work"/>
-<img src="assets/what_drives_me.svg?v=8" width="100%" alt="What Drives Me"/>
+<img src="assets/workbench.svg?v=1" width="100%" alt="Contribution calendar and how I work"/>
+<img src="assets/what_drives_me.svg?v=9" width="100%" alt="What Drives Me"/>
 </div>
 ```
 
@@ -113,8 +113,8 @@ ruler/major-grid treatment because they are drawing instruments, not content pan
 JetBrains Mono (SIL OFL 1.1) is embedded as base64 `@font-face` inside each SVG, so the
 mat renders identically everywhere instead of falling back to a system mono.
 
-- **Regular (400) only** in every content panel: `how_i_work.svg`, `what_drives_me.svg`,
-  `offcuts.svg`, `registration.svg`, `contributions.svg`, `divider_v2_offcuts.svg`.
+- **Regular (400) only** in every content panel: `workbench.svg`, `what_drives_me.svg`,
+  `offcuts.svg`, `registration.svg`, `divider_v2_offcuts.svg`.
 - **Regular + Bold (700)** only where `font-weight="bold"` is actually used:
   `v2_header.svg`. Everywhere else the 700 block was stripped.
 - Text always sets `font-family="'JetBrains Mono', monospace"` so it matches.
@@ -125,26 +125,33 @@ falls back to the system mono.
 
 ---
 
-## 5. Contribution calendar
+## 5. The workbench panel
 
-`assets/contributions.svg` is generated. Never edit it by hand.
+`assets/workbench.svg` is generated. Never edit it by hand.
 
 ```bash
-python3 scripts/contributions.py
+python3 scripts/workbench.py
 ```
 
-- **Data:** `https://github.com/users/Dashetty/contributions` (public HTML, no auth).
-- **Parsing:** every `<td>` tag is read independently for `data-date` and `data-level`, so
-  attribute order does not matter. The total is matched from the activity description with
-  a second fallback pattern.
-- **Read-out:** `N CONTRIBUTIONS · M ACTIVE DAYS · XD STREAK · LAST 365 DAYS`
-  (falls back to `BEST STREAK` when the current streak is zero).
-- **Layout:** 16px cells, 4px gaps, centered calendar, 12×12 `#142e1f` grid, 400-only font,
-  `LESS`/`MORE` legend.
+The panel is **two 600×600 cut squares** side by side on the mat, each outlined with a
+dashed cut line (`16..584` and `616..1184`):
 
-`.github/workflows/contributions.yml` runs it **daily at 03:00 UTC** (plus
-`workflow_dispatch`), with a `refresh-contributions` concurrency group. If the SVG changed,
-the bot commits it, runs `git pull --rebase` and pushes.
+- **Left square, the calendar.** The last **nine week-columns** (63 days ending this week,
+  aligned to Sunday). 42px cells, 8px gaps, month labels over the columns, weekday labels
+  in the gutter. There is deliberately **no headline, no totals, no streak line and no
+  `LESS`/`MORE` legend** — the grid and its five-step ramp say it. Weekday and month
+  labels are data, not captions, and stay.
+- **Right square, HOW I WORK.** Title at the tile's `x + 64`, rule 256 wide, body lines on
+  the 38px pitch, the whole block centred vertically in the square. The copy is the
+  `HOW_I_WORK` list at the top of `scripts/workbench.py`; edit it there.
+
+Data comes from `https://github.com/users/Dashetty/contributions` (public HTML, no auth).
+Every `<td>` is read independently for `data-date` and `data-level`, so attribute order
+does not matter; a missing date simply draws no cell.
+
+`.github/workflows/workbench.yml` runs the script **daily at 03:00 UTC** (plus
+`workflow_dispatch`), with a `refresh-workbench` concurrency group. If the SVG changed, the
+bot commits it, runs `git pull --rebase` and pushes.
 
 ---
 
@@ -156,10 +163,9 @@ GitHub serves images through the camo proxy, keyed by URL. Bump the `?v=` query 
 | File | Current |
 |---|---|
 | `v2_header.svg` | `?v=2` |
-| `contributions.svg` | `?v=8` |
+| `workbench.svg` | `?v=1` |
 | `divider_v2_workbench.svg` | `?v=3` |
-| `how_i_work.svg` | `?v=8` |
-| `what_drives_me.svg` | `?v=8` |
+| `what_drives_me.svg` | `?v=9` |
 | `divider_v2_offcuts.svg` | `?v=1` |
 | `offcuts.svg` | `?v=1` |
 | `divider_v2_connect.svg` | `?v=3` |
@@ -195,7 +201,7 @@ SVG, or the glyph is missing from the embedded subset.
 
 **An image did not update after a push.** The `?v=` value did not change for that file.
 
-**The calendar is stale.** The workflow commits `assets/contributions.svg`; either the run
+**The calendar is stale.** The workflow commits `assets/workbench.svg`; either the run
 failed (check Actions) or the camo cache needs the `?v=` bump.
 
 ---
