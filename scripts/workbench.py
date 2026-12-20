@@ -139,7 +139,7 @@ def calendar_svg(days):
 
 
 def how_i_work_svg():
-    x = TILE + INSET
+    x = TILE + TILE // 2            # centre of the right-hand square
     cap = 26              # cap height of the 32px title
     rule_gap = 18         # title baseline -> rule
     line_gap = 44         # rule -> first body baseline
@@ -149,12 +149,12 @@ def how_i_work_svg():
     title_y = start + cap
     first_line = title_y + rule_gap + line_gap
     lines = "\n".join(
-        f'  <text x="{x}" y="{first_line + i * LINE_STEP}" class="body">{t}</text>'
+        f'  <text x="{x}" y="{first_line + i * LINE_STEP}" class="body" text-anchor="middle">{t}</text>'
         for i, t in enumerate(HOW_I_WORK)
     )
     return (
-        f'  <text x="{x}" y="{title_y}" class="title">{TITLE}</text>\n'
-        f'  <line x1="{x}" y1="{title_y + rule_gap}" x2="{x + 256}" y2="{title_y + rule_gap}" '
+        f'  <text x="{x}" y="{title_y}" class="title" text-anchor="middle">{TITLE}</text>\n'
+        f'  <line x1="{x - 128}" y1="{title_y + rule_gap}" x2="{x + 128}" y2="{title_y + rule_gap}" '
         f'stroke="{PALETTE["accent"]}" stroke-width="2" opacity="0.5"/>\n'
         f"{lines}"
     )

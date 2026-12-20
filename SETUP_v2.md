@@ -65,7 +65,7 @@ Every full-width panel follows the same rules, so they render at one scale and l
 |---|---|
 | viewBox width | `1200` (badge is the only exception: `280×48`) |
 | display width | `width="100%"` in the README |
-| side inset | `64px` left and right, text starts at `x="64"` |
+| side inset | `64px` left and right; text is centred, not left justified |
 | background | `#0a1f14` base rect filling the full viewBox |
 | texture | one `12×12` grid pattern, nothing else |
 | title baseline | `y="44"`, `font-size="22"`, `letter-spacing="3"`, fill `#7cb342` |
@@ -142,7 +142,7 @@ dashed cut line (`16..584` and `616..1184`):
 - **Right square, HOW I ACTUALLY WORK.** Larger type than the full-width panels, because
   the tile is read at half width on a phone: **32px title**, rule 256 wide, **40px body on
   a 62px pitch**, every line at most 19 characters so it clears the 64px inset. Four beats,
-  the block centred vertically. Both the title (`TITLE`) and the copy (`HOW_I_WORK`) live at
+  the block centred vertically and horizontally on `x=900`. Both the title (`TITLE`) and the copy (`HOW_I_WORK`) live at
   the top of `scripts/workbench.py`; edit them there.
 
 Data comes from `https://github.com/users/Dashetty/contributions` (public HTML, no auth).

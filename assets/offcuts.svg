@@ -12,12 +12,12 @@
   <rect width="1200" height="276" fill="url(#panelGrid)"/>
 
   <!-- ═══ OFF-CUTS ═══ -->
-  <text x="64" y="44" font-family="'JetBrains Mono', monospace" font-size="22" fill="#7cb342" text-anchor="start" letter-spacing="3" opacity="0.95">WHAT I'M LIKE</text>
-  <line x1="64" y1="60" x2="320" y2="60" stroke="#7cb342" stroke-width="2" opacity="0.5"/>
+  <text x="600" y="44" font-family="'JetBrains Mono', monospace" font-size="22" fill="#7cb342" text-anchor="middle" letter-spacing="3" opacity="0.95">WHAT I'M LIKE</text>
+  <line x1="472" y1="60" x2="728" y2="60" stroke="#7cb342" stroke-width="2" opacity="0.5"/>
 
-  <text x="64" y="96" font-family="'JetBrains Mono', monospace" font-size="20" fill="#aed581" text-anchor="start" letter-spacing="0" opacity="1.0">Something new ships in tech and I'm on my tiptoes, itching to put it to work.</text>
-  <text x="64" y="134" font-family="'JetBrains Mono', monospace" font-size="20" fill="#aed581" text-anchor="start" letter-spacing="0" opacity="1.0">I'm no cracked engineer. Yet. But I'm here every day, trying to be one.</text>
-  <text x="64" y="172" font-family="'JetBrains Mono', monospace" font-size="20" fill="#aed581" text-anchor="start" letter-spacing="0" opacity="1.0">Extroverted by nature. I'm that dude who doesn't mind talking to anyone anywhere.</text>
-  <text x="64" y="210" font-family="'JetBrains Mono', monospace" font-size="20" fill="#aed581" text-anchor="start" letter-spacing="0" opacity="1.0">More of a team guy than a solo guy. Working with a team is where I flourish.</text>
-  <text x="64" y="248" font-family="'JetBrains Mono', monospace" font-size="20" fill="#aed581" text-anchor="start" letter-spacing="0" opacity="1.0">Some call it a defect. I think it's a good one.</text>
+  <text x="600" y="96" font-family="'JetBrains Mono', monospace" font-size="20" fill="#aed581" text-anchor="middle" letter-spacing="0" opacity="1.0">Something new ships in tech and I'm on my tiptoes, itching to put it to work.</text>
+  <text x="600" y="134" font-family="'JetBrains Mono', monospace" font-size="20" fill="#aed581" text-anchor="middle" letter-spacing="0" opacity="1.0">I'm no cracked engineer. Yet. But I'm here every day, trying to be one.</text>
+  <text x="600" y="172" font-family="'JetBrains Mono', monospace" font-size="20" fill="#aed581" text-anchor="middle" letter-spacing="0" opacity="1.0">Extroverted by nature. I'm that dude who doesn't mind talking to anyone anywhere.</text>
+  <text x="600" y="210" font-family="'JetBrains Mono', monospace" font-size="20" fill="#aed581" text-anchor="middle" letter-spacing="0" opacity="1.0">More of a team guy than a solo guy. Working with a team is where I flourish.</text>
+  <text x="600" y="248" font-family="'JetBrains Mono', monospace" font-size="20" fill="#aed581" text-anchor="middle" letter-spacing="0" opacity="1.0">Some call it a defect. I think it's a good one.</text>
 </svg>
