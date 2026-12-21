@@ -27,8 +27,7 @@ section is a full-width image that stacks with **no gap** between panels.
     │   └── OFL.txt                   # SIL OFL 1.1
     ├── v2_header.svg            # 1200×400   banner + ruler
     ├── calendar.svg             # 600×600    generated, never hand-edited
-    ├── portfolio.svg            # 600×600    the clickable square
-    └── footer.svg               # 1200×100
+    └── portfolio.svg            # 600×600    the clickable square
 ```
 
 `reference/` is a local-only design reference (not published) and is git-ignored.
@@ -41,7 +40,6 @@ section is a full-width image that stacks with **no gap** between panels.
 <div align="center" style="line-height:0;">
 <img src="assets/v2_header.svg?v=2" width="100%" alt="Hardeep Dilip Shetty: Measure twice, cut once, ship always"/>
 <img src="assets/calendar.svg?v=1" width="50%" alt="Contribution calendar, last two months"/><a href="https://hds-portfolio-website.vercel.app/"><img src="assets/portfolio.svg?v=2" width="50%" alt="Portfolio"/></a>
-<img src="assets/footer.svg?v=2" width="100%" alt="End of mat"/>
 </div>
 ```
 
@@ -53,7 +51,7 @@ section is a full-width image that stacks with **no gap** between panels.
   the closing `/>` and the next `<`**. Any newline there shows up as a gap.
 - The portfolio tile is the only clickable one: `<a href="...">` wraps the `<img>`. An SVG
   loaded through `<img>` cannot carry its own link, so the link lives in the README.
-- `width="100%"` on every full-width image. The footer is the last sibling `<img>` in the div, not a `<p>` of its own, so it butts straight up under the tiles.
+- `width="100%"` on every full-width image. The stack ends on the two tiles: there is no footer strip and no badge row.
 - The collapsed "Spec Sheet" `<details>` block at the bottom is the plain-text fallback.
 
 ---
@@ -103,7 +101,7 @@ a drawing instrument, not a content panel.
 | text | `#e8f5e9` | primary text |
 | text soft | `#aed581` | body text |
 | card | `#0f2e1c` | quiet fills (empty calendar cells) |
-| border | `#1a3d2a` | outlines and the header's inner grid |
+| border | `#1a3d2a` | outlines |
 
 ---
 
@@ -166,10 +164,9 @@ GitHub serves images through the camo proxy, keyed by URL. Bump the `?v=` query 
 
 | File | Current |
 |---|---|
-| `v2_header.svg` | `?v=2` |
+| `v2_header.svg` | `?v=3` |
 | `calendar.svg` | `?v=1` |
 | `portfolio.svg` | `?v=2` |
-| `footer.svg` | `?v=2` |
 
 The next edit to a file takes the next integer for that file.
 

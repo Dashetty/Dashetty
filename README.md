@@ -1,7 +1,6 @@
 <div align="center" style="line-height:0;">
-<img src="assets/v2_header.svg?v=2" width="100%" alt="Hardeep Dilip Shetty: Measure twice, cut once, ship always"/>
+<img src="assets/v2_header.svg?v=3" width="100%" alt="Hardeep Dilip Shetty: Measure twice, cut once, ship always"/>
 <img src="assets/calendar.svg?v=1" width="50%" alt="Contribution calendar, last two months"/><a href="https://hds-portfolio-website.vercel.app/"><img src="assets/portfolio.svg?v=2" width="50%" alt="Portfolio"/></a>
-<img src="assets/footer.svg?v=2" width="100%" alt="End of mat"/>
 </div>
 
 <details>

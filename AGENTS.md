@@ -80,6 +80,6 @@ SETUP_v2.md                structure, geometry contract, calendar flow
 SVG_EDIT_CHEAT_SHEET.md    how to edit a panel by hand
 AGENTS.md                  this file: copy voice + process
 scripts/calendar.py        generator for assets/calendar.svg
-assets/                    1200-wide panels, footer, fonts
+assets/                    1200-wide panels, fonts
 reference/                 local only, git-ignored
 ```
