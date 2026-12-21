@@ -20,7 +20,8 @@ The drawing carries the meaning; the text only says what a drawing cannot.
 - Data labels (month names, weekday names, ruler ticks) are geometry, not captions. They
   stay; sentences about the data do not.
 - No words inside a figure. A tile that wants to be clicked draws the object (a hairline
-  isometric case with a handle), never `Click me.` or `It opens my portfolio.`
+  isometric case with a handle) and then names the action outside the drawing, three words
+  at most: `click to open`. Never `Click me.`, never a sentence, never an arrow.
 - Nothing that repeats across panels.
 
 ## 2. His voice
@@ -39,7 +40,7 @@ The drawing carries the meaning; the text only says what a drawing cannot.
 |---|---|
 | viewBox width | `1200` (the two tiles are the only exception: `600×600`) |
 | the row under the header | two 600×600 tiles on one line: `calendar.svg` left, `portfolio.svg` right, each with a dashed cut outline. The portfolio tile is wrapped in `<a href="https://hds-portfolio-website.vercel.app/">` in the README; no whitespace between the two `<img>` tags |
-| tile type | the tiles set type larger than the full-width panels so they survive a phone. Portfolio tile: 22px title, 14px URL, and a hairline isometric figure instead of copy. Calendar labels 13px |
+| tile type | the tiles set type larger than the full-width panels so they survive a phone. Portfolio tile: 22px title, 18px `click to open`, 14px URL, and a hairline isometric figure instead of copy. Calendar labels 13px |
 | side inset | `64px`, nothing past `1136`. Panel text is **centred**, not left justified: `x="600"` for full-width panels, `x="300"` inside a 600-wide tile |
 | background | `#0a1f14` base rect, one `12×12` grid `#142e1f` `stroke-width="0.4"` |
 | panel title | `y="44"`, 22px, `letter-spacing="3"`, `#7cb342`; rule `64→320` at `y="60"` |

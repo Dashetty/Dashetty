@@ -146,14 +146,15 @@ does not matter; a missing date simply draws no cell.
 `workflow_dispatch`), with a `refresh-calendar` concurrency group. If the SVG changed, the
 bot commits it, runs `git pull --rebase` and pushes.
 
-**`assets/portfolio.svg` is hand authored.** No sentence, no arrow: the tile carries a
-hairline isometric drawing of a portfolio case, lid propped open, drawn as one stroke in
-four weights (silhouette 0.6, creases 0.32, inner wall 0.22, and the handle bright in
-`#aed581`, the one mark the eye should start at). The case body is a 190×110×46 box in a
-2:1 isometric projection, the lid rotates 55° about the hinge, and plates are filled with
-the ground colour so the grid never shows through them. `PORTFOLIO` sits above at 22px and
-the URL below at 14px, both centred on `x=300`; the drawing is centred on `(300, 330)`.
-Text edits are plain text edits, geometry is plain path data.
+**`assets/portfolio.svg` is hand authored.** The tile carries a hairline isometric drawing
+of a portfolio case, lid propped open, drawn as one stroke in four weights (silhouette 0.6,
+creases 0.32, inner wall 0.22, and the handle bright in `#aed581`, the one mark the eye
+should start at). The case body is a 190×110×46 box in a 2:1 isometric projection, the lid
+rotates 55° about the hinge, and plates are filled with the ground colour so the grid never
+shows through them. The read-out sits outside the drawing, all of it centred on `x=300`:
+`PORTFOLIO` at 22px above the rule, then under the case `click to open` at 18px in
+`#aed581` and the URL at 14px. The drawing is centred on `(300, 330)`. Text edits are plain
+text edits, geometry is plain path data.
 
 ---
 
@@ -166,7 +167,7 @@ GitHub serves images through the camo proxy, keyed by URL. Bump the `?v=` query 
 |---|---|
 | `v2_header.svg` | `?v=3` |
 | `calendar.svg` | `?v=1` |
-| `portfolio.svg` | `?v=2` |
+| `portfolio.svg` | `?v=3` |
 
 The next edit to a file takes the next integer for that file.
 
