@@ -28,7 +28,6 @@ section is a full-width image that stacks with **no gap** between panels.
     ├── v2_header.svg            # 1200×400   banner + ruler
     ├── calendar.svg             # 600×600    generated, never hand-edited
     ├── portfolio.svg            # 600×600    the clickable square
-    ├── badge_portfolio.svg      # 280×48     centered, not full width
     └── footer.svg               # 1200×100
 ```
 
@@ -41,7 +40,8 @@ section is a full-width image that stacks with **no gap** between panels.
 ```html
 <div align="center" style="line-height:0;">
 <img src="assets/v2_header.svg?v=2" width="100%" alt="Hardeep Dilip Shetty: Measure twice, cut once, ship always"/>
-<img src="assets/calendar.svg?v=1" width="50%" alt="Contribution calendar, last two months"/><a href="https://hds-portfolio-website.vercel.app/"><img src="assets/portfolio.svg?v=1" width="50%" alt="Portfolio: click me"/></a>
+<img src="assets/calendar.svg?v=1" width="50%" alt="Contribution calendar, last two months"/><a href="https://hds-portfolio-website.vercel.app/"><img src="assets/portfolio.svg?v=2" width="50%" alt="Portfolio"/></a>
+<img src="assets/footer.svg?v=2" width="100%" alt="End of mat"/>
 </div>
 ```
 
@@ -53,7 +53,7 @@ section is a full-width image that stacks with **no gap** between panels.
   the closing `/>` and the next `<`**. Any newline there shows up as a gap.
 - The portfolio tile is the only clickable one: `<a href="...">` wraps the `<img>`. An SVG
   loaded through `<img>` cannot carry its own link, so the link lives in the README.
-- `width="100%"` on every full-width image; the badge stays in its own `<p align="center">`.
+- `width="100%"` on every full-width image. The footer is the last sibling `<img>` in the div, not a `<p>` of its own, so it butts straight up under the tiles.
 - The collapsed "Spec Sheet" `<details>` block at the bottom is the plain-text fallback.
 
 ---
@@ -64,7 +64,7 @@ Every full-width panel follows the same rules, so they render at one scale and l
 
 | Rule | Value |
 |---|---|
-| viewBox width | `1200` (badge is the only exception: `280×48`) |
+| viewBox width | `1200` (the two tiles are the only exception: `600×600`) |
 | display width | `width="100%"` in the README |
 | side inset | `64px` left and right; text is centred, not left justified |
 | background | `#0a1f14` base rect filling the full viewBox |
@@ -102,7 +102,7 @@ a drawing instrument, not a content panel.
 | accent | `#7cb342` | titles, rules, ticks |
 | text | `#e8f5e9` | primary text |
 | text soft | `#aed581` | body text |
-| card | `#0f2e1c` | quiet fills (empty calendar cells, badge body) |
+| card | `#0f2e1c` | quiet fills (empty calendar cells) |
 | border | `#1a3d2a` | outlines and the header's inner grid |
 
 ---
@@ -169,7 +169,6 @@ GitHub serves images through the camo proxy, keyed by URL. Bump the `?v=` query 
 | `v2_header.svg` | `?v=2` |
 | `calendar.svg` | `?v=1` |
 | `portfolio.svg` | `?v=2` |
-| `badge_portfolio.svg` | `?v=2` |
 | `footer.svg` | `?v=2` |
 
 The next edit to a file takes the next integer for that file.

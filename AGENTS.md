@@ -37,7 +37,7 @@ The drawing carries the meaning; the text only says what a drawing cannot.
 
 | Rule | Value |
 |---|---|
-| viewBox width | `1200` (badge is the only exception: `280×48`) |
+| viewBox width | `1200` (the two tiles are the only exception: `600×600`) |
 | the row under the header | two 600×600 tiles on one line: `calendar.svg` left, `portfolio.svg` right, each with a dashed cut outline. The portfolio tile is wrapped in `<a href="https://hds-portfolio-website.vercel.app/">` in the README; no whitespace between the two `<img>` tags |
 | tile type | the tiles set type larger than the full-width panels so they survive a phone. Portfolio tile: 22px title, 14px URL, and a hairline isometric figure instead of copy. Calendar labels 13px |
 | side inset | `64px`, nothing past `1136`. Panel text is **centred**, not left justified: `x="600"` for full-width panels, `x="300"` inside a 600-wide tile |
@@ -80,6 +80,6 @@ SETUP_v2.md                structure, geometry contract, calendar flow
 SVG_EDIT_CHEAT_SHEET.md    how to edit a panel by hand
 AGENTS.md                  this file: copy voice + process
 scripts/calendar.py        generator for assets/calendar.svg
-assets/                    1200-wide panels, badge, footer, fonts
+assets/                    1200-wide panels, footer, fonts
 reference/                 local only, git-ignored
 ```
