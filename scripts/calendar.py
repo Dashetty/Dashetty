@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate the workbench panel: two months of contributions, and how I work.
+"""Generate the calendar tile: the last nine weeks of contributions, 600x600.
 
-The panel is two cut squares side by side on the mat. The left square is the
-last nine weeks of contributions (no headline, no totals, no legend words: the
-grid says it). The right square is the HOW I WORK copy. The copy lives here
-because this file is the single source for the panel.
+One cut square on the mat. No headline, no totals, no streak line, no legend
+words: the grid and its five-step ramp say it. Month and weekday labels are
+data, so they stay. The portfolio tile next to it in the README is hand
+authored (assets/portfolio.svg), not generated here.
 """
 
 import base64
@@ -14,7 +14,7 @@ import re
 import urllib.request
 
 USERNAME = "Dashetty"
-OUTPUT = os.path.join(os.path.dirname(__file__), "..", "assets", "workbench.svg")
+OUTPUT = os.path.join(os.path.dirname(__file__), "..", "assets", "calendar.svg")
 ENDPOINT = f"https://github.com/users/{USERNAME}/contributions"
 
 PALETTE = {
@@ -27,13 +27,12 @@ PALETTE = {
 LEVELS = ["#0f2e1c", "#1c4d30", "#2e7d4f", "#4d9b66", "#7cb342"]
 FONTS_DIR = os.path.join(os.path.dirname(__file__), "..", "assets", "fonts")
 
-# canvas and tiles
-W, H = 1200, 600
-TILE = 600          # each square
-INSET = 64          # text inset inside a tile
-CUT_INSET = 16      # dashed cut outline sits this far inside the tile
+# canvas
+W, H = 600, 600
+INSET = 64          # text inset inside the square
+CUT_INSET = 16      # dashed cut outline sits this far inside the square
 
-# calendar geometry (left square)
+# calendar geometry
 WEEKS = 9           # rolling window: the last nine week-columns
 PITCH = 50
 CELL = 42
@@ -42,21 +41,6 @@ MONTH_NAMES = [
     "", "Jan", "Feb", "Mar", "Apr", "May", "Jun",
     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ]
-
-# right square
-TITLE = "HOW I ACTUALLY WORK"
-
-HOW_I_WORK = [
-    "Loose ends bug me,",
-    "so I finish things.",
-    "Off by 2px?",
-    "I notice it.",
-]
-
-# right-square type: sized to read on a phone and to fill the square
-TITLE_SIZE = 32
-BODY_SIZE = 40
-LINE_STEP = 62
 
 
 def font_face_400():
@@ -109,9 +93,9 @@ def calendar_svg(days):
     grid_h = 7 * PITCH - GAP
     label_w = 30
     block_w = label_w + grid_w
-    x0 = INSET + (TILE - 2 * INSET - block_w) // 2
+    x0 = INSET + (W - 2 * INSET - block_w) // 2
     grid_left = x0 + label_w
-    grid_top = (TILE - (grid_h + 22)) // 2 + 22
+    grid_top = (H - (grid_h + 22)) // 2 + 22
 
     months, seen = [], set()
     for w in range(WEEKS):
@@ -138,39 +122,14 @@ def calendar_svg(days):
     return f"{month_labels}\n{weekdays}\n{cells}"
 
 
-def how_i_work_svg():
-    x = TILE + TILE // 2            # centre of the right-hand square
-    cap = 26              # cap height of the 32px title
-    rule_gap = 18         # title baseline -> rule
-    line_gap = 44         # rule -> first body baseline
-    tail = 8              # descender room
-    mass = cap + rule_gap + line_gap + (len(HOW_I_WORK) - 1) * LINE_STEP + tail
-    start = (TILE - mass) // 2
-    title_y = start + cap
-    first_line = title_y + rule_gap + line_gap
-    lines = "\n".join(
-        f'  <text x="{x}" y="{first_line + i * LINE_STEP}" class="body" text-anchor="middle">{t}</text>'
-        for i, t in enumerate(HOW_I_WORK)
-    )
-    return (
-        f'  <text x="{x}" y="{title_y}" class="title" text-anchor="middle">{TITLE}</text>\n'
-        f'  <line x1="{x - 128}" y1="{title_y + rule_gap}" x2="{x + 128}" y2="{title_y + rule_gap}" '
-        f'stroke="{PALETTE["accent"]}" stroke-width="2" opacity="0.5"/>\n'
-        f"{lines}"
-    )
-
-
 def build_svg(days):
     if not days:
         raise SystemExit("No contribution data parsed")
 
     level_css = "\n".join(f"    .c{i} {{ fill: {c}; }}" for i, c in enumerate(LEVELS))
     cut = (
-        f'  <rect x="{CUT_INSET}" y="{CUT_INSET}" width="{TILE - 2 * CUT_INSET}" '
-        f'height="{TILE - 2 * CUT_INSET}" rx="3" fill="none" stroke="{PALETTE["accent"]}" '
-        f'stroke-width="1.2" stroke-dasharray="7 5" opacity="0.35"/>\n'
-        f'  <rect x="{TILE + CUT_INSET}" y="{CUT_INSET}" width="{TILE - 2 * CUT_INSET}" '
-        f'height="{TILE - 2 * CUT_INSET}" rx="3" fill="none" stroke="{PALETTE["accent"]}" '
+        f'  <rect x="{CUT_INSET}" y="{CUT_INSET}" width="{W - 2 * CUT_INSET}" '
+        f'height="{H - 2 * CUT_INSET}" rx="3" fill="none" stroke="{PALETTE["accent"]}" '
         f'stroke-width="1.2" stroke-dasharray="7 5" opacity="0.35"/>'
     )
 
@@ -182,8 +141,6 @@ def build_svg(days):
   </defs>
   <style>
 {font_face_400()}    .lbl {{ font-family: 'JetBrains Mono', monospace; font-size: 13px; fill: {PALETTE["accent"]}; }}
-    .title {{ font-family: 'JetBrains Mono', monospace; font-size: {TITLE_SIZE}px; fill: {PALETTE["accent"]}; letter-spacing: 2px; }}
-    .body {{ font-family: 'JetBrains Mono', monospace; font-size: {BODY_SIZE}px; fill: {PALETTE["soft"]}; }}
 {level_css}
   </style>
 
@@ -193,8 +150,6 @@ def build_svg(days):
 {cut}
 
 {calendar_svg(days)}
-
-{how_i_work_svg()}
 </svg>
 """
 

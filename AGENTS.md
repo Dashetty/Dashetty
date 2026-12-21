@@ -36,9 +36,9 @@ The drawing carries the meaning; the text only says what a drawing cannot.
 | Rule | Value |
 |---|---|
 | viewBox width | `1200` (badge is the only exception: `280×48`) |
-| workbench row | `workbench.svg` 1200×600: two 600×600 cut squares, calendar left, HOW I WORK right |
-| tile type | the workbench squares set type larger than the full-width panels: title 32px, body 40px on a 62px pitch, 19 characters a line, so it survives a phone. Labels 13px |
-| side inset | `64px`, nothing past `1136`. Panel text is **centred**, not left justified: on `x="600"` for full-width panels, `x="900"` inside the right-hand workbench square |
+| the row under the header | two 600×600 tiles on one line: `calendar.svg` left, `portfolio.svg` right, each with a dashed cut outline. The portfolio tile is wrapped in `<a href="https://hds-portfolio-website.vercel.app/">` in the README; no whitespace between the two `<img>` tags |
+| tile type | the tiles set type larger than the full-width panels so they survive a phone: portfolio tile 22px title, 48px call to action, 24px line, 14px URL. Calendar labels 13px |
+| side inset | `64px`, nothing past `1136`. Panel text is **centred**, not left justified: `x="600"` for full-width panels, `x="300"` inside a 600-wide tile |
 | background | `#0a1f14` base rect, one `12×12` grid `#142e1f` `stroke-width="0.4"` |
 | panel title | `y="44"`, 22px, `letter-spacing="3"`, `#7cb342`; rule `64→320` at `y="60"` |
 | body text | 20px `#aed581`, 38px line pitch (96, 134, 172, 210, 248) |
@@ -62,9 +62,8 @@ Width budget: JetBrains Mono at 20px is exactly 12px per character, so a line ma
 - **Options before copy.** Offer two or three wordings before rewriting text that was
   already approved. When he picks one, that line is settled; do not silently reword it in a
   later pass, flag it instead.
-- **Never hand-edit generated files.** `assets/workbench.svg` comes from
-  `python3 scripts/workbench.py`; edit the script (the HOW I WORK copy lives in its
-  `HOW_I_WORK` list).
+- **Never hand-edit generated files.** `assets/calendar.svg` comes from
+  `python3 scripts/calendar.py`; edit the script. `assets/portfolio.svg` is hand written.
 - **Look at it.** Every change ends with a render: build the README stack at 1200px in
   headless Chromium, then assert no page-background rows anywhere in the stack, ink starting
   at x≈64, and nothing past x=1136. A panel that only "should" line up has not been checked.
@@ -75,10 +74,10 @@ Width budget: JetBrains Mono at 20px is exactly 12px per character, so a line ma
 
 ```
 README.md                  the stack, nothing else
-SETUP_v2.md                structure, geometry contract, workbench flow
+SETUP_v2.md                structure, geometry contract, calendar flow
 SVG_EDIT_CHEAT_SHEET.md    how to edit a panel by hand
 AGENTS.md                  this file: copy voice + process
-scripts/workbench.py       generator for assets/workbench.svg
+scripts/calendar.py        generator for assets/calendar.svg
 assets/                    1200-wide panels, badge, footer, fonts
 reference/                 local only, git-ignored
 ```

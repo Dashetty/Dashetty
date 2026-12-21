@@ -15,9 +15,9 @@ section is a full-width image that stacks with **no gap** between panels.
 ├── AGENTS.md                  # copy voice, geometry contract, process rules
 ├── .gitignore                 # keeps reference/ and Python cache out of git
 ├── .github/workflows/
-│   └── workbench.yml          # daily refresh of the workbench panel
+│   └── calendar.yml           # daily refresh of the calendar tile
 ├── scripts/
-│   └── workbench.py           # generates assets/workbench.svg
+│   └── calendar.py            # generates assets/calendar.svg
 └── assets/
     ├── fonts/
     │   ├── jetbrainsmono-400.woff2   # subset, embedded in every panel
@@ -26,8 +26,8 @@ section is a full-width image that stacks with **no gap** between panels.
     │   ├── JetBrainsMono.ttf         # full face, source for new subsets
     │   └── OFL.txt                   # SIL OFL 1.1
     ├── v2_header.svg            # 1200×400   banner + ruler
-    ├── workbench.svg            # 1200×600   generated, never hand-edited
-    ├── offcuts.svg              # 1200×276   WHAT I'M LIKE, five lines
+    ├── calendar.svg             # 600×600    generated, never hand-edited
+    ├── portfolio.svg            # 600×600    the clickable square
     ├── badge_portfolio.svg      # 280×48     centered, not full width
     └── footer.svg               # 1200×100
 ```
@@ -40,14 +40,19 @@ section is a full-width image that stacks with **no gap** between panels.
 
 ```html
 <div align="center" style="line-height:0;">
-<img src="assets/workbench.svg?v=3" width="100%" alt="Contribution calendar and how I work"/>
+<img src="assets/v2_header.svg?v=2" width="100%" alt="Hardeep Dilip Shetty: Measure twice, cut once, ship always"/>
+<img src="assets/calendar.svg?v=1" width="50%" alt="Contribution calendar, last two months"/><a href="https://hds-portfolio-website.vercel.app/"><img src="assets/portfolio.svg?v=1" width="50%" alt="Portfolio: click me"/></a>
 </div>
 ```
 
-- One `<div align="center" style="line-height:0;">` holds every full-width panel.
+- One `<div align="center" style="line-height:0;">` holds every panel.
   `line-height:0` removes the inline text line box, so panels butt up exactly.
 - **No `<br />`** between panels. A line break reintroduces a text line box and a
   visible gap.
+- The two 600×600 tiles share one line: `width="50%"` each, with **no whitespace between
+  the closing `/>` and the next `<`**. Any newline there shows up as a gap.
+- The portfolio tile is the only clickable one: `<a href="...">` wraps the `<img>`. An SVG
+  loaded through `<img>` cannot carry its own link, so the link lives in the README.
 - `width="100%"` on every full-width image; the badge stays in its own `<p align="center">`.
 - The collapsed "Spec Sheet" `<details>` block at the bottom is the plain-text fallback.
 
@@ -107,7 +112,7 @@ a drawing instrument, not a content panel.
 JetBrains Mono (SIL OFL 1.1) is embedded as base64 `@font-face` inside each SVG, so the
 mat renders identically everywhere instead of falling back to a system mono.
 
-- **Regular (400) only** in every content panel: `workbench.svg`, `offcuts.svg`.
+- **Regular (400) only** in every content panel: `calendar.svg`, `portfolio.svg`.
 - **Regular + Bold (700)** only where `font-weight="bold"` is actually used:
   `v2_header.svg`. Everywhere else the 700 block was stripped.
 - Text always sets `font-family="'JetBrains Mono', monospace"` so it matches.
@@ -118,35 +123,35 @@ falls back to the system mono.
 
 ---
 
-## 5. The workbench panel
+## 5. The two squares
 
-`assets/workbench.svg` is generated. Never edit it by hand.
+The row under the header is a pair of 600×600 tiles sitting side by side, each outlined
+with a dashed cut line (`16..584` in its own coordinates).
+
+**`assets/calendar.svg` is generated. Never edit it by hand.**
 
 ```bash
-python3 scripts/workbench.py
+python3 scripts/calendar.py
 ```
 
-The panel is **two 600×600 cut squares** side by side on the mat, each outlined with a
-dashed cut line (`16..584` and `616..1184`):
-
-- **Left square, the calendar.** The last **nine week-columns** (63 days ending this week,
-  aligned to Sunday). 42px cells, 8px gaps, 13px month labels over the columns, 13px
-  weekday labels in the gutter. There is deliberately **no headline, no totals, no streak
-  line and no `LESS`/`MORE` legend** — the grid and its five-step ramp say it. Weekday and
-  month labels are data, not captions, and stay.
-- **Right square, HOW I ACTUALLY WORK.** Larger type than the full-width panels, because
-  the tile is read at half width on a phone: **32px title**, rule 256 wide, **40px body on
-  a 62px pitch**, every line at most 19 characters so it clears the 64px inset. Four beats,
-  the block centred vertically and horizontally on `x=900`. Both the title (`TITLE`) and the copy (`HOW_I_WORK`) live at
-  the top of `scripts/workbench.py`; edit them there.
+The last **nine week-columns** (63 days ending this week, aligned to Sunday). 42px cells,
+8px gaps, 13px month labels over the columns, 13px weekday labels in the gutter, the block
+centred in the square. There is deliberately **no headline, no totals, no streak line and
+no `LESS`/`MORE` legend**: the grid and its five-step ramp say it. Weekday and month
+labels are data, not captions, and stay.
 
 Data comes from `https://github.com/users/Dashetty/contributions` (public HTML, no auth).
 Every `<td>` is read independently for `data-date` and `data-level`, so attribute order
 does not matter; a missing date simply draws no cell.
 
-`.github/workflows/workbench.yml` runs the script **daily at 03:00 UTC** (plus
-`workflow_dispatch`), with a `refresh-workbench` concurrency group. If the SVG changed, the
+`.github/workflows/calendar.yml` runs the script **daily at 03:00 UTC** (plus
+`workflow_dispatch`), with a `refresh-calendar` concurrency group. If the SVG changed, the
 bot commits it, runs `git pull --rebase` and pushes.
+
+**`assets/portfolio.svg` is hand authored.** Title `PORTFOLIO`, the call to action
+`Click me.` at 48px, `It opens my portfolio.` at 24px, the URL at 14px, and a drawn arrow
+beside the call to action. Everything is centred on `x=300`, and the copy is plain text
+inside the SVG, so changing it is a text edit.
 
 ---
 
@@ -158,8 +163,8 @@ GitHub serves images through the camo proxy, keyed by URL. Bump the `?v=` query 
 | File | Current |
 |---|---|
 | `v2_header.svg` | `?v=2` |
-| `workbench.svg` | `?v=3` |
-| `offcuts.svg` | `?v=2` |
+| `calendar.svg` | `?v=1` |
+| `portfolio.svg` | `?v=1` |
 | `badge_portfolio.svg` | `?v=2` |
 | `footer.svg` | `?v=2` |
 
@@ -172,7 +177,8 @@ The next edit to a file takes the next integer for that file.
 1. Edit or regenerate the panel.
 2. Bump that panel's `?v=` in `README.md`.
 3. Validate the SVG: `python3 -c "import xml.etree.ElementTree as E; E.parse('assets/NAME.svg')"`.
-4. Confirm the panel is `viewBox="0 0 1200 ..."` and uses the shared 12×12 grid.
+4. Confirm the panel is `viewBox="0 0 1200 ..."` (or `0 0 600 600` for a tile) and uses the
+   shared 12×12 grid.
 5. Commit, push, then open `https://github.com/Dashetty` and check the seam above and
    below the panel.
 
@@ -180,18 +186,19 @@ The next edit to a file takes the next integer for that file.
 
 ## 8. Troubleshooting
 
-**A gap appeared between two panels.** A `<br />`, an empty line, or a wrapping `<p>` crept
-into the stacking `<div>`. Panels must be sibling `<img>` tags inside the single
-`line-height:0` div.
+**A gap appeared between two panels.** A `<br />`, an empty line, a wrapping `<p>`, or
+whitespace between the two 50% tiles crept into the stacking `<div>`. Panels must be
+sibling `<img>` tags inside the single `line-height:0` div, touching.
 
-**A panel looks zoomed compared to its neighbours.** Its viewBox width is not `1200`.
+**A panel looks zoomed compared to its neighbours.** Its viewBox width is not `1200`, or
+the tile is not `600×600`.
 
 **Text renders in a different mono face.** The `@font-face` block was dropped from that
 SVG, or the glyph is missing from the embedded subset.
 
 **An image did not update after a push.** The `?v=` value did not change for that file.
 
-**The calendar is stale.** The workflow commits `assets/workbench.svg`; either the run
+**The calendar is stale.** The workflow commits `assets/calendar.svg`; either the run
 failed (check Actions) or the camo cache needs the `?v=` bump.
 
 ---

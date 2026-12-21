@@ -23,7 +23,7 @@ the text, save, commit. You do not need Figma or Illustrator.
   <rect width="1200" height="200" fill="url(#panelGrid)"/>
 
   <text x="64" y="44" font-family="'JetBrains Mono', monospace" font-size="22"
-        fill="#7cb342" letter-spacing="3" opacity="0.95">HOW I WORK</text>
+        fill="#7cb342" letter-spacing="3" opacity="0.95">PANEL TITLE</text>
   ...
 </svg>
 ```
@@ -102,7 +102,7 @@ header keeps its own ruler treatment on purpose.
 ## 5. Add a new panel
 
 1. Copy the nearest existing panel, for example
-   `cp assets/offcuts.svg assets/shipping_log.svg`.
+   `cp assets/portfolio.svg assets/shipping_log.svg`.
 2. Keep `viewBox="0 0 1200 {height}"` and set both background rects to the same height.
 3. Replace the copy, keep `x="64"`, `font-size="20"` and the 38px pitch.
 4. Height = last text baseline + ~28. Example: baselines at 96/134/172 → height `200`.
