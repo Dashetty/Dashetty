@@ -79,6 +79,6 @@ SETUP_v2.md                structure, geometry contract, workbench flow
 SVG_EDIT_CHEAT_SHEET.md    how to edit a panel by hand
 AGENTS.md                  this file: copy voice + process
 scripts/workbench.py       generator for assets/workbench.svg
-assets/                    1200-wide panels, dividers, badge, footer, fonts
+assets/                    1200-wide panels, badge, footer, fonts
 reference/                 local only, git-ignored
 ```

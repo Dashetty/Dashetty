@@ -27,8 +27,6 @@ section is a full-width image that stacks with **no gap** between panels.
     │   └── OFL.txt                   # SIL OFL 1.1
     ├── v2_header.svg            # 1200×400   banner + ruler
     ├── workbench.svg            # 1200×600   generated, never hand-edited
-    ├── divider_v2_workbench.svg # 1200×54    section label
-    ├── divider_v2_offcuts.svg   # 1200×54    section label
     ├── offcuts.svg              # 1200×276   WHAT I'M LIKE, five lines
     ├── badge_portfolio.svg      # 280×48     centered, not full width
     └── footer.svg               # 1200×100
@@ -109,8 +107,7 @@ a drawing instrument, not a content panel.
 JetBrains Mono (SIL OFL 1.1) is embedded as base64 `@font-face` inside each SVG, so the
 mat renders identically everywhere instead of falling back to a system mono.
 
-- **Regular (400) only** in every content panel: `workbench.svg`, `offcuts.svg`,
-  `divider_v2_offcuts.svg`.
+- **Regular (400) only** in every content panel: `workbench.svg`, `offcuts.svg`.
 - **Regular + Bold (700)** only where `font-weight="bold"` is actually used:
   `v2_header.svg`. Everywhere else the 700 block was stripped.
 - Text always sets `font-family="'JetBrains Mono', monospace"` so it matches.
@@ -162,8 +159,6 @@ GitHub serves images through the camo proxy, keyed by URL. Bump the `?v=` query 
 |---|---|
 | `v2_header.svg` | `?v=2` |
 | `workbench.svg` | `?v=3` |
-| `divider_v2_workbench.svg` | `?v=3` |
-| `divider_v2_offcuts.svg` | `?v=2` |
 | `offcuts.svg` | `?v=2` |
 | `badge_portfolio.svg` | `?v=2` |
 | `footer.svg` | `?v=2` |
