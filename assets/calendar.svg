@@ -34,7 +34,7 @@
   <rect x="94" y="390" width="42" height="42" rx="3" class="c1"/>
   <rect x="94" y="440" width="42" height="42" rx="3" class="c1"/>
   <rect x="144" y="140" width="42" height="42" rx="3" class="c0"/>
-  <rect x="144" y="190" width="42" height="42" rx="3" class="c2"/>
+  <rect x="144" y="190" width="42" height="42" rx="3" class="c1"/>
   <rect x="144" y="240" width="42" height="42" rx="3" class="c1"/>
   <rect x="144" y="290" width="42" height="42" rx="3" class="c1"/>
   <rect x="144" y="340" width="42" height="42" rx="3" class="c1"/>
@@ -51,7 +51,7 @@
   <rect x="244" y="190" width="42" height="42" rx="3" class="c0"/>
   <rect x="244" y="240" width="42" height="42" rx="3" class="c0"/>
   <rect x="244" y="290" width="42" height="42" rx="3" class="c2"/>
-  <rect x="244" y="340" width="42" height="42" rx="3" class="c2"/>
+  <rect x="244" y="340" width="42" height="42" rx="3" class="c1"/>
   <rect x="244" y="390" width="42" height="42" rx="3" class="c2"/>
   <rect x="244" y="440" width="42" height="42" rx="3" class="c0"/>
   <rect x="294" y="140" width="42" height="42" rx="3" class="c0"/>
@@ -67,11 +67,11 @@
   <rect x="344" y="290" width="42" height="42" rx="3" class="c0"/>
   <rect x="344" y="340" width="42" height="42" rx="3" class="c1"/>
   <rect x="344" y="390" width="42" height="42" rx="3" class="c1"/>
-  <rect x="344" y="440" width="42" height="42" rx="3" class="c3"/>
+  <rect x="344" y="440" width="42" height="42" rx="3" class="c2"/>
   <rect x="394" y="140" width="42" height="42" rx="3" class="c2"/>
   <rect x="394" y="190" width="42" height="42" rx="3" class="c1"/>
   <rect x="394" y="240" width="42" height="42" rx="3" class="c0"/>
-  <rect x="394" y="290" width="42" height="42" rx="3" class="c2"/>
+  <rect x="394" y="290" width="42" height="42" rx="3" class="c1"/>
   <rect x="394" y="340" width="42" height="42" rx="3" class="c0"/>
   <rect x="394" y="390" width="42" height="42" rx="3" class="c2"/>
   <rect x="394" y="440" width="42" height="42" rx="3" class="c1"/>
@@ -83,5 +83,6 @@
   <rect x="444" y="390" width="42" height="42" rx="3" class="c2"/>
   <rect x="444" y="440" width="42" height="42" rx="3" class="c1"/>
   <rect x="494" y="140" width="42" height="42" rx="3" class="c2"/>
-  <rect x="494" y="190" width="42" height="42" rx="3" class="c1"/>
+  <rect x="494" y="190" width="42" height="42" rx="3" class="c2"/>
+  <rect x="494" y="240" width="42" height="42" rx="3" class="c0"/>
 </svg>
