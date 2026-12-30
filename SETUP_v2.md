@@ -38,8 +38,8 @@ section is a full-width image that stacks with **no gap** between panels.
 
 ```html
 <div align="center" style="line-height:0;">
-<img src="assets/v2_header.svg?v=2" width="100%" alt="Hardeep Dilip Shetty: Measure twice, cut once, ship always"/>
-<img src="assets/calendar.svg?v=1" width="50%" alt="Contribution calendar, last two months"/><a href="https://hds-portfolio-website.vercel.app/"><img src="assets/portfolio.svg?v=2" width="50%" alt="Portfolio"/></a>
+<img src="assets/v2_header.svg?v=3" width="100%" alt="Hardeep Dilip Shetty: Measure twice, cut once, ship always"/>
+<img src="assets/calendar.svg?v=1" width="50%" alt="Contribution calendar, last two months"/><a href="https://hds-portfolio-website.vercel.app/"><img src="assets/portfolio.svg?v=4" width="50%" alt="Portfolio"/></a>
 </div>
 ```
 
@@ -110,9 +110,9 @@ a drawing instrument, not a content panel.
 JetBrains Mono (SIL OFL 1.1) is embedded as base64 `@font-face` inside each SVG, so the
 mat renders identically everywhere instead of falling back to a system mono.
 
-- **Regular (400) only** in every content panel: `calendar.svg`, `portfolio.svg`.
-- **Regular + Bold (700)** only where `font-weight="bold"` is actually used:
-  `v2_header.svg`. Everywhere else the 700 block was stripped.
+- **Regular (400) only** in every content panel without bold: `calendar.svg`.
+- **Regular + Bold (700)** only where `font-weight="bold"` or `700` is actually used:
+  `v2_header.svg`, `portfolio.svg`. Everywhere else the 700 block was stripped.
 - Text always sets `font-family="'JetBrains Mono', monospace"` so it matches.
 
 If a new glyph is introduced, regenerate the subsets from `assets/fonts/JetBrainsMono.ttf`
@@ -151,10 +151,11 @@ of a portfolio case, lid propped open, drawn as one stroke in four weights (silh
 creases 0.32, inner wall 0.22, and the handle bright in `#aed581`, the one mark the eye
 should start at). The case body is a 190×110×46 box in a 2:1 isometric projection, the lid
 rotates 55° about the hinge, and plates are filled with the ground colour so the grid never
-shows through them. The read-out sits outside the drawing, all of it centred on `x=300`:
-`PORTFOLIO` at 22px above the rule, then under the case `click to open` at 18px in
-`#aed581` and the URL at 14px. The drawing is centred on `(300, 330)`. Text edits are plain
-text edits, geometry is plain path data.
+shows through them. The read-out sits outside the drawing, centred on the tile:
+`PORTFOLIO` at 56px bold in `#e8f5e9` above the rule (matching the header name's scale on a
+phone), then under the case `click to open` at 42px in `#aed581`. The URL was dropped from
+the tile (it lives in the `<a href>` and the Spec Sheet). The drawing is scaled to `0.86` and
+centred on `(300, 310)`. Text edits are plain text edits, geometry is plain path data.
 
 ---
 
@@ -167,7 +168,7 @@ GitHub serves images through the camo proxy, keyed by URL. Bump the `?v=` query 
 |---|---|
 | `v2_header.svg` | `?v=3` |
 | `calendar.svg` | `?v=1` |
-| `portfolio.svg` | `?v=3` |
+| `portfolio.svg` | `?v=4` |
 
 The next edit to a file takes the next integer for that file.
 
